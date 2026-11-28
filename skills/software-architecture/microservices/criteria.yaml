@@ -1,0 +1,244 @@
+# Criteria — Skill: sa.microservices (Schema: schemas/definitions/criterion.schema.json)
+# Domain: software-architecture. Evaluates whether a microservices architecture specification
+# satisfies core architectural principles (decomposition, data encapsulation, independent deployability,
+# communication decoupling, resilience, and observability).
+
+owner:
+  owner_type: skill
+  owner_id: sa.microservices
+  owner_version: 0.1.0
+
+criteria:
+  - criterion_id: MSA-01
+    statement: "Each microservice is decomposed around a cohesive business capability or bounded context aggregate, possessing clear single responsibility and avoiding generic technical-layer partitioning."
+    rationale: "Microservices derive their agility and maintainability from aligning with business domain boundaries (SRC-0012, SRC-0013). Partitioning services along technical layers (e.g., UI service, Business Logic service, Database Access service) reintroduces monolithic coupling across network hops without any microservice benefits."
+    applies_to: [architecture-document]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Organized around Business Capabilities" }
+      - { source_id: SRC-0013, locator: "Chapter 3: Modeling Microservices (Service Boundaries and Cohesion)" }
+    origin_note: "Derived from standard microservice principles defined by Martin Fowler and Sam Newman."
+    synthesis_note: |
+      name: single-business-capability-cohesion
+      evaluation_objective: Verify that service definitions map to cohesive business capabilities rather than arbitrary technical splits or an undisciplined nano-service proliferation.
+      pass_conditions:
+        - Each service has a clearly documented business responsibility.
+        - Core business logic for a specific business concept is encapsulated within one service boundary.
+      issue_conditions:
+        - Services are split horizontally by technical tiers (e.g., 'controller-service', 'persistence-service').
+        - Multiple services have overlapping, competing ownership of the same business domain entity.
+      required_context:
+        - Service inventory with stated functional roles.
+      optional_context:
+        - Domain-driven design bounded context map (if supplied).
+      standalone_assessable_when: The service catalog lists service names and responsibilities.
+      not_assessable_conditions:
+        - Service catalog or component descriptions missing from architecture document.
+      not_applicable_conditions:
+        - Document specifies a monolithic or non-microservice architecture.
+      evidence_expectations:
+        - Excerpt showing service definitions and their assigned business responsibilities.
+      scope_boundaries:
+        in_scope: Macro-level service boundary decomposition.
+        delegated_to_other_skills:
+          - Deep DDD aggregate modeling $->$ sa.ddd
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-01", "examples/golden-test-cases.yaml#MSA-GTC-05"]
+
+  - criterion_id: MSA-02
+    statement: "Each microservice encapsulates its own persistent datastore (Database-per-Service pattern); direct cross-boundary access to another service's private database tables or schemas is strictly forbidden."
+    rationale: "Decentralized data management is a foundational requirement of microservice autonomy (SRC-0012, SRC-0013). Shared databases create tight schema coupling, bypass service validation rules, prevent independent database refactoring, and introduce unmanaged distributed lock contention."
+    applies_to: [architecture-document]
+    default_severity_hint: critical
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Decentralized Data Management" }
+      - { source_id: SRC-0013, locator: "Chapter 4: Integration (The Shared Database Antipattern)" }
+    origin_note: "Core microservice pattern; database sharing is recognized as the primary cause of the 'distributed monolith' failure mode."
+    synthesis_note: |
+      name: database-per-service-encapsulation
+      evaluation_objective: Verify that datastore access is strictly encapsulated behind service APIs and that no two microservices share a common relational database schema.
+      pass_conditions:
+        - Each service owns its dedicated datastore, schema, or isolated keyspace.
+        - Cross-boundary data retrieval or modification occurs solely via published service APIs or domain events.
+      issue_conditions:
+        - Multiple microservices query or write directly to shared database tables.
+        - Architecture relies on distributed cross-database joins across service boundaries.
+      required_context:
+        - Data architecture section mapping services to datastores.
+      optional_context:
+        - ERD or database connection topology.
+      standalone_assessable_when: Datastore topology and service connection paths are visible.
+      not_assessable_conditions:
+        - Data architecture section omitted from architecture document.
+      not_applicable_conditions:
+        - Document specifies a monolithic architecture.
+      evidence_expectations:
+        - Excerpts showing shared table access or datastore connection configurations.
+      scope_boundaries:
+        in_scope: Persistence encapsulation at service boundary.
+        delegated_to_other_skills:
+          - Internal table normalization and index design $->$ sd.database-design
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-02", "examples/golden-test-cases.yaml#MSA-GTC-05"]
+
+  - criterion_id: MSA-03
+    statement: "Microservices are independently deployable, maintaining backward compatibility and avoiding lockstep releases or coordinated deployment requirements across services."
+    rationale: "The primary organizational benefit of microservices is release independence (SRC-0013). When services require lockstep deployment (deploying Service A simultaneously with Service B to avoid failure), the system behaves as a distributed monolith with high operational overhead and brittle deployment pipelines."
+    applies_to: [architecture-document]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0013, locator: "Chapter 1: Microservices (Independent Deployability)" }
+    origin_note: "Recognized by Sam Newman as the core test of whether a system is truly microservice-based."
+    synthesis_note: |
+      name: independent-deployability
+      evaluation_objective: Ensure the architecture supports independent build, test, and release lifecycles without requiring coordinated lockstep deployments.
+      pass_conditions:
+        - Services declare contract versioning (e.g., SemVer, URL/header versioning).
+        - Changes to one service do not force simultaneous redeployment of consuming services.
+      issue_conditions:
+        - Architecture mandates coordinated lockstep release windows across multiple services.
+        - Breaking API changes are introduced without a transition period or versioning strategy.
+      required_context:
+        - Deployment and release strategy section.
+      optional_context:
+        - CI/CD pipeline and versioning conventions.
+      standalone_assessable_when: Deployment coupling or release constraints are stated.
+      not_assessable_conditions:
+        - Deployment architecture and release strategy completely omitted.
+      not_applicable_conditions:
+        - Monolithic architecture.
+      evidence_expectations:
+        - Citations of deployment dependencies or lockstep deployment mandates.
+      scope_boundaries:
+        in_scope: Architectural release decoupling.
+        delegated_to_other_skills:
+          - CI/CD pipeline implementation details $->$ qa.defect-management / infrastructure
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-03", "examples/golden-test-cases.yaml#MSA-GTC-05"]
+
+  - criterion_id: MSA-04
+    statement: "Inter-service communication utilizes decoupled protocols (asynchronous messaging for side-effects, lightweight APIs for queries) and avoids deep synchronous call chains that degrade performance and availability."
+    rationale: "Smart endpoints and dumb pipes characterize resilient microservice ecosystems (SRC-0012, SRC-0013). Synchronous HTTP call chains (Service A $->$ B $->$ C $->$ D) multiply network latency, aggregate failure probabilities ($Availability_{total} = PRODUCT_OF Availability_i$), and tightly couple operational availability."
+    applies_to: [architecture-document]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Smart endpoints and dumb pipes" }
+      - { source_id: SRC-0013, locator: "Chapter 4: Integration (Synchronous vs. Asynchronous)" }
+    origin_note: "Standard architectural integration guidelines."
+    synthesis_note: |
+      name: decoupled-communication-protocol
+      evaluation_objective: Evaluate inter-service communication patterns to prevent deep synchronous call chains and promote asynchronous event-driven decoupling where appropriate.
+      pass_conditions:
+        - Asynchronous messaging (pub/sub, event queues) is used for background workflows and notifications.
+        - Synchronous RPC/REST call depth is bounded (typically $<= 2$ hops for user-facing requests).
+      issue_conditions:
+        - Core transactional user workflows require long synchronous request chains across $\ge 4$ microservices.
+        - Inter-service communication relies on heavy centralized ESB logic with domain transformation rules.
+      required_context:
+        - Service communication topology or sequence diagrams.
+      optional_context:
+        - Messaging broker infrastructure details.
+      standalone_assessable_when: Communication protocols and interaction flows are documented.
+      not_assessable_conditions:
+        - Communication protocols between services are omitted.
+      not_applicable_conditions:
+        - Monolithic architecture.
+      evidence_expectations:
+        - Excerpts showing deep synchronous call trees or heavy ESB mediation.
+      scope_boundaries:
+        in_scope: Inter-service communication patterns.
+        delegated_to_other_skills:
+          - Formal distributed transaction coordination (Saga/2PC) $->$ sa.distributed-systems
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-04", "examples/golden-test-cases.yaml#MSA-GTC-05"]
+
+  - criterion_id: MSA-05
+    statement: "The architecture incorporates explicit failure isolation and resilience mechanisms (circuit breakers, timeouts, retries with backoff, and bulkheads) to prevent localized service outages from cascading across the system."
+    rationale: "In distributed architectures, failures are unavoidable (SRC-0012, SRC-0013). Without circuit breakers, timeouts, and resource bulkheads, a slow or failing downstream dependency will exhaust connection pools and worker threads in upstream services, causing systemic collapse."
+    applies_to: [architecture-document]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Design for failure" }
+      - { source_id: SRC-0013, locator: "Chapter 11: Resiliency (Circuit Breakers, Timeouts, Bulkheads)" }
+    origin_note: "Resilience engineering principles established in Michael Nygard's Release It! and adopted by Fowler/Newman."
+    synthesis_note: |
+      name: failure-isolation-resilience
+      evaluation_objective: Verify that service client configurations and architectural designs account for partial failure and isolate outages.
+      pass_conditions:
+        - Remote calls specify explicit timeouts and bounded retry policies.
+        - Circuit breaker or bulkhead patterns are specified for remote dependencies.
+        - Fallback/graceful degradation behaviors are defined for non-critical dependencies.
+      issue_conditions:
+        - Synchronous remote calls lack timeout bounds.
+        - Failure of a secondary downstream service (e.g., recommendation engine) completely crashes the primary core service (e.g., checkout).
+      required_context:
+        - Error handling, resilience, or integration specification sections.
+      optional_context:
+        - Client library configuration standards (e.g., Envoy/Resilience4j).
+      standalone_assessable_when: Integration and resilience mechanisms are described.
+      not_assessable_conditions:
+        - Failure handling and resilience strategies are completely absent.
+      not_applicable_conditions:
+        - Monolithic architecture without remote internal boundaries.
+      evidence_expectations:
+        - Citations of unbounded remote calls or missing failure isolation mechanisms.
+      scope_boundaries:
+        in_scope: Architectural resilience mechanisms.
+        delegated_to_other_skills:
+          - Disaster recovery and multi-region failover $->$ fr.resource-infrastructure-constraints
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-04", "examples/golden-test-cases.yaml#MSA-GTC-05"]
+
+  - criterion_id: MSA-06
+    statement: "The architecture defines distributed observability prerequisites, including distributed correlation identifiers (trace IDs), centralized structured logging, and standardized health check endpoints."
+    rationale: "Debugging distributed microservices without correlation IDs is functionally impossible (SRC-0012, SRC-0013). Every incoming request must be stamped with a unique correlation identifier propagated across all downstream network hops to permit tracing, monitoring, and rapid defect triage."
+    applies_to: [architecture-document]
+    default_severity_hint: minor
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Operational Observability" }
+      - { source_id: SRC-0013, locator: "Chapter 8: Observability (Log Aggregation and Distributed Tracing)" }
+    origin_note: "Standard operational requirement for microservice platforms."
+    synthesis_note: |
+      name: distributed-observability-prerequisites
+      evaluation_objective: Verify that the architecture specifies correlation tracing and observability foundations necessary to operate distributed services.
+      pass_conditions:
+        - Mandatory propagation of request correlation/trace IDs across service boundaries.
+        - Standardized health check probes (liveness, readiness).
+      issue_conditions:
+        - No mechanism defined to correlate logs or trace transactions across service boundaries.
+        - Services lack standardized health probe endpoints for orchestrators.
+      required_context:
+        - Observability, monitoring, or operational architecture section.
+      optional_context:
+        - APM or distributed tracing platform selection (e.g., OpenTelemetry).
+      standalone_assessable_when: Observability section is present in document.
+      not_assessable_conditions:
+        - Observability and operational section completely omitted from review package.
+      not_applicable_conditions:
+        - Monolithic architecture.
+      evidence_expectations:
+        - Excerpts showing presence or absence of trace propagation and health check designs.
+      scope_boundaries:
+        in_scope: Architectural observability specifications.
+        delegated_to_other_skills:
+          - Monitoring dashboard configurations and alert thresholds $->$ operations/infrastructure
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-01", "examples/golden-test-cases.yaml#MSA-GTC-05"]

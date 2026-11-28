@@ -1,0 +1,136 @@
+# Golden Test Cases — Skill: sa.microservices
+# Calibrated test cases defining expected evaluation behaviors.
+
+skill_id: sa.microservices
+version: 0.1.0
+
+test_cases:
+  - test_id: MSA-GTC-01
+    scenario: "1. Fully compliant microservices baseline — autonomous services, private databases, async events, circuit breakers, and distributed tracing"
+    language: en
+    artifact_type: architecture-document
+    input_context:
+      architecture_style: "Microservices"
+      service_catalog:
+        - { name: "Customer-Service", domain: "Customer profile and preferences", datastore: "PostgreSQL (customer_db)" }
+        - { name: "Order-Service", domain: "Order placement and lifecycle management", datastore: "PostgreSQL (order_db)" }
+        - { name: "Billing-Service", domain: "Invoice generation and payments", datastore: "MongoDB (billing_db)" }
+      integration_architecture: "Asynchronous event-driven communication via Apache Kafka for order status updates; REST APIs for direct synchronous queries; max synchronous hop depth = 1."
+      resilience_design: "Resilience4j circuit breakers configured on all REST clients with 1500ms timeout; exponential backoff retries on idempotent endpoints."
+      deployment_strategy: "Independent CI/CD pipelines per service; SemVer contract versioning; backward-compatible API evolution."
+      observability: "OpenTelemetry W3C traceparent header propagation across all services; centralized logging with correlation IDs; /health/live and /health/ready probes defined."
+    expected_criterion_statuses:
+      MSA-01: Compliant
+      MSA-02: Compliant
+      MSA-03: Compliant
+      MSA-04: Compliant
+      MSA-05: Compliant
+      MSA-06: Compliant
+    expected_findings: []
+    explanation: "Reference compliant architecture. All microservice criteria are satisfied with zero findings."
+
+  - test_id: MSA-GTC-02
+    scenario: "2. Database sharing antipattern — Order Service and Inventory Service query and mutate a shared relational database table directly"
+    language: en
+    artifact_type: architecture-document
+    input_context:
+      architecture_style: "Microservices"
+      service_catalog:
+        - { name: "Order-Service", domain: "Order management", datastore: "Shared PostgreSQL (app_cluster_db)" }
+        - { name: "Inventory-Service", domain: "Warehouse stock management", datastore: "Shared PostgreSQL (app_cluster_db)" }
+      data_architecture_excerpt: "Section 4.3 Data Architecture: 'Order-Service and Inventory-Service connect to the shared app_cluster_db. To ensure instant inventory reservation, Order-Service executes direct UPDATE statements on the inventory_items table inside the order creation transaction.'"
+    expected_criterion_statuses:
+      MSA-01: Compliant
+      MSA-02: Issue
+      MSA-03: Compliant
+      MSA-04: Compliant
+      MSA-05: Compliant
+      MSA-06: Compliant
+    expected_findings:
+      - criterion_id: MSA-02
+        rule_ids: [MSA-R002]
+        type: defect
+        severity: critical
+        confidence: high
+        evidence_excerpt: "Section 4.3 Data Architecture: 'Order-Service and Inventory-Service connect to the shared app_cluster_db. To ensure instant inventory reservation, Order-Service executes direct UPDATE statements on the inventory_items table inside the order creation transaction.'"
+        remediation_suggestion: "Encapsulate inventory stock data strictly within Inventory-Service. Order-Service must reserve stock via Inventory-Service API or an asynchronous reservation event (e.g., Saga pattern)."
+    explanation: "Violates MSA-02 / MSA-R002. Direct cross-service table access creates tight schema coupling and eliminates service autonomy."
+
+  - test_id: MSA-GTC-03
+    scenario: "3. Lockstep deployment coupling — Payment Service and Billing Service mandate synchronized simultaneous release windows"
+    language: en
+    artifact_type: architecture-document
+    input_context:
+      architecture_style: "Microservices"
+      service_catalog:
+        - { name: "Payment-Service", domain: "Payment gateway integration", datastore: "Dedicated DB" }
+        - { name: "Billing-Service", domain: "Invoicing and tax calculation", datastore: "Dedicated DB" }
+      deployment_section: "Section 7.2 Release Operations: 'Because Payment-Service and Billing-Service share a synchronized internal RPC protocol, any release of Payment-Service mandates a coordinated lockstep deployment window with Billing-Service during off-peak hours (both services deployed simultaneously to prevent message format divergence).'"
+    expected_criterion_statuses:
+      MSA-01: Compliant
+      MSA-02: Compliant
+      MSA-03: Issue
+      MSA-04: Compliant
+      MSA-05: Compliant
+      MSA-06: Compliant
+    expected_findings:
+      - criterion_id: MSA-03
+        rule_ids: [MSA-R003]
+        type: defect
+        severity: major
+        confidence: high
+        evidence_excerpt: "Section 7.2 Release Operations: '...any release of Payment-Service mandates a coordinated lockstep deployment window with Billing-Service during off-peak hours (both services deployed simultaneously to prevent message format divergence).'"
+        remediation_suggestion: "Implement backward-compatible API versioning (e.g., schema expansion, dual-reading) to allow Payment-Service and Billing-Service to be released independently without coordinated maintenance windows."
+    explanation: "Violates MSA-03 / MSA-R003. Coordinated lockstep deployment is a classic distributed monolith symptom."
+
+  - test_id: MSA-GTC-04
+    scenario: "4. Deep synchronous call chain and missing resilience — Checkout triggers synchronous blocking chain across 4 services without timeouts or circuit breakers"
+    language: en
+    artifact_type: architecture-document
+    input_context:
+      architecture_style: "Microservices"
+      service_catalog:
+        - { name: "Web-BFF", domain: "Web client gateway" }
+        - { name: "Checkout-Service", domain: "Order checkout coordinator" }
+        - { name: "Promotion-Service", domain: "Discount calculation" }
+        - { name: "Tax-Service", domain: "External tax calculation" }
+        - { name: "Payment-Service", domain: "Payment capture" }
+      interaction_flow: "Section 5.1 Checkout Flow: 'When user clicks Submit Order, Web-BFF makes synchronous HTTP POST to Checkout-Service, which synchronously calls Promotion-Service, which synchronously calls Tax-Service, which synchronously calls Payment-Service. All calls use default HTTP connection timeouts without circuit breakers or fallback handlers.'"
+    expected_criterion_statuses:
+      MSA-01: Compliant
+      MSA-02: Compliant
+      MSA-03: Compliant
+      MSA-04: Issue
+      MSA-05: Issue
+      MSA-06: Compliant
+    expected_findings:
+      - criterion_id: MSA-04
+        rule_ids: [MSA-R004]
+        type: defect
+        severity: major
+        confidence: high
+        evidence_excerpt: "Section 5.1 Checkout Flow: 'Web-BFF makes synchronous HTTP POST to Checkout-Service, which synchronously calls Promotion-Service, which synchronously calls Tax-Service, which synchronously calls Payment-Service.'"
+      - criterion_id: MSA-05
+        rule_ids: [MSA-R005]
+        type: defect
+        severity: major
+        confidence: high
+        evidence_excerpt: "Section 5.1 Checkout Flow: 'All calls use default HTTP connection timeouts without circuit breakers or fallback handlers.'"
+    explanation: "Violates MSA-04 (chain depth $>= 4$ synchronous hops) and MSA-05 (no circuit breakers or timeouts, leading to cascading failure risk)."
+
+  - test_id: MSA-GTC-05
+    scenario: "5. Pattern-specific applicability gate — Architecture specifies a Modular Monolith: skill returns Not Applicable with rationale"
+    language: en
+    artifact_type: architecture-document
+    input_context:
+      architecture_style: "Modular Monolith"
+      architecture_overview: "Section 2 Architecture Overview: 'The system is architected as a Modular Monolith deployed as a single unified executable container on AWS ECS. Internal modules (Orders, Customers, Billing) communicate via in-memory method invocations within the same JVM process and share an optimized monolithic PostgreSQL database.'"
+    expected_criterion_statuses:
+      MSA-01: Not Applicable
+      MSA-02: Not Applicable
+      MSA-03: Not Applicable
+      MSA-04: Not Applicable
+      MSA-05: Not Applicable
+      MSA-06: Not Applicable
+    expected_findings: []
+    explanation: "Demonstrates pattern-specific applicability gate. Because the declared architectural style is a Modular Monolith, all microservice criteria are marked Not Applicable with explicit justification, preventing dogmatic false-positive findings."

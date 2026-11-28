@@ -1,0 +1,240 @@
+# Criteria — Skill: fr.technical-feasibility (Schema: schemas/definitions/criterion.schema.json)
+# Domain: feasibility-risk-assessment. Evaluates whether a proposed technical solution can
+# realistically be built and operated under actual project constraints, team capabilities, and operational environments.
+
+owner:
+  owner_type: skill
+  owner_id: fr.technical-feasibility
+  owner_version: 0.1.0
+
+criteria:
+  - criterion_id: TCF-01
+    statement: "The proposed technical solution complies with all mandatory technical constraints, target runtime environments, compliance policies, and infrastructure boundaries declared in the project context."
+    rationale: "Technical solutions must be viable within the boundaries established by stakeholder agreements, organizational standards, and corporate compliance policies (SRC-0003, SRC-0006). A technical design that mandates forbidden software runtimes or violates hosting constraints is fundamentally unfeasible regardless of its architectural elegance."
+    applies_to: [srs, architecture-document, basic-design, detailed-design]
+    default_severity_hint: critical
+    authority_level: official-standard
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Technical Requirements Definition — valid constraints)" }
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 System Analysis (constraint verification)" }
+    origin_note: "Grounded in systems engineering standards for technical constraint compliance."
+    synthesis_note: |
+      name: technical-constraint-compatibility
+      evaluation_objective: Verify that the proposed technical stack, hosting strategy, and protocols do not violate explicit mandatory constraints or security policies.
+      pass_conditions:
+        - All technologies, runtimes, and protocols match or are compatible with mandatory constraints.
+        - Target cloud/hosting environment fully supports the required system primitives.
+      issue_conditions:
+        - Design requires a runtime, framework, or cloud provider explicitly forbidden by project constraints.
+        - Architecture mandates protocols unsupported by the client's corporate network environment.
+      required_context:
+        - Proposed technology stack specification.
+        - Project context technical_constraints.
+      optional_context:
+        - Corporate compliance and security policy documents.
+      standalone_assessable_when: Both proposed tech stack and project technical constraints are provided.
+      not_assessable_conditions:
+        - Project context technical constraints not supplied in review package.
+      not_applicable_conditions: []
+      evidence_expectations:
+        - Excerpt from project constraints alongside excerpt from design showing the incompatibility.
+      scope_boundaries:
+        in_scope: Compliance with declared technical constraints.
+        delegated_to_other_skills:
+          - Technology stack comparison and benchmark evaluation $->$ fr.technology-fit
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-02"]
+
+  - criterion_id: TCF-02
+    statement: "The technical complexity and operational overhead of the proposed solution align with the documented skillset, experience levels, and operational capabilities of the engineering organization."
+    rationale: "The feasibility of building and maintaining a software system is directly constrained by the capabilities of the team responsible for it (SRC-0014). Adopting highly complex architectures (e.g., custom event-sourced distributed streaming engines) with a team lacking relevant operational experience introduces fatal execution risk."
+    applies_to: [architecture-document, basic-design, detailed-design]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0014, locator: "CMU/SEI-2000-TR-004 (Organizational Capability & Technical Risk)" }
+    origin_note: "Standard ATAM risk factor assessing team maturity against architectural complexity."
+    synthesis_note: |
+      name: engineering-capability-fit
+      evaluation_objective: Evaluate whether the engineering organization possesses the skills and tools required to build, test, and operate the proposed solution.
+      pass_conditions:
+        - Team profile shows production experience with the core paradigms of the proposed stack, OR an explicit training/mentorship plan is provided.
+        - Operational complexity is manageable with the team's available headcount and tooling.
+      issue_conditions:
+        - Solution requires specialized distributed systems or low-level concurrency engineering completely absent from team profile.
+        - Operational model requires 24/7 SRE monitoring unsupported by organizational staffing.
+      required_context:
+        - Architecture complexity profile.
+        - Project context team_capabilities.
+      optional_context:
+        - Training roadmap or vendor support agreements.
+      standalone_assessable_when: Team profile and technical stack complexity are documented.
+      not_assessable_conditions:
+        - Team capabilities or organizational profile omitted from review package.
+      not_applicable_conditions: []
+      evidence_expectations:
+        - Excerpt of team capabilities contrasted with complex architectural mandates.
+      scope_boundaries:
+        in_scope: Team capability vs technical complexity fit.
+        delegated_to_other_skills:
+          - Mathematical effort estimation and staffing sizing $->$ fr.estimation-sanity-check
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-03"]
+
+  - criterion_id: TCF-03
+    statement: "Specified performance, throughput, and latency targets are technically viable under realistic production operating conditions using the proposed architecture and technology stack."
+    rationale: "Theoretical performance claims must be technically plausible given network realities, serialization overheads, database indexing, and hardware constraints (SRC-0003, SRC-0014). Solutions that claim sub-millisecond latencies across multi-hop distributed networks without hardware acceleration represent unfeasible technical illusions."
+    applies_to: [srs, architecture-document, detailed-design]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Feasibility within constraints)" }
+      - { source_id: SRC-0014, locator: "Performance Risk Tradeoffs" }
+    origin_note: "Engineering sanity check for performance and throughput feasibility."
+    synthesis_note: |
+      name: performance-execution-viability
+      evaluation_objective: Verify that declared non-functional performance targets are achievable with the proposed technical stack under production conditions.
+      pass_conditions:
+        - Performance targets align with known capabilities of chosen technologies and architectural topologies.
+        - Network latency budgets account for inter-service and cross-datacenter transit times.
+      issue_conditions:
+        - Latency budget is mathematically impossible given the required synchronous network hops.
+        - Claimed database transaction rate exceeds physical capabilities of the chosen persistence engine without partitioning.
+      required_context:
+        - Stated performance targets (SLA/SLO).
+        - Technical stack and deployment topology.
+      optional_context:
+        - Benchmark data or POC test results.
+      standalone_assessable_when: Performance targets and architectural topology are stated.
+      not_assessable_conditions:
+        - Performance requirements completely omitted or vague.
+      not_applicable_conditions:
+        - Solution has no high-throughput or strict latency performance requirements.
+      evidence_expectations:
+        - Target metrics contrasted with architectural latency bottlenecks.
+      scope_boundaries:
+        in_scope: Technical plausibility of performance claims.
+        delegated_to_other_skills:
+          - Physical cloud IOPS and compute capacity limits $->$ fr.resource-infrastructure-constraints
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-04"]
+
+  - criterion_id: TCF-04
+    statement: "External integrations, legacy interfaces, and third-party API dependencies are technically viable given network latency, API rate limits, protocol availability, and security boundaries."
+    rationale: "External systems operate outside the project's control (SRC-0006, SRC-0014). Assuming high-frequency synchronous calls against third-party endpoints with strict rate limits or erratic response times introduces severe feasibility failure."
+    applies_to: [architecture-document, basic-design, detailed-design, api-spec]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 (external interface feasibility)" }
+      - { source_id: SRC-0014, locator: "Integration Complexity" }
+    origin_note: "Standard integration feasibility evaluation."
+    synthesis_note: |
+      name: external-integration-viability
+      evaluation_objective: Evaluate the technical feasibility of external interfaces against rate limits, response times, and protocol constraints.
+      pass_conditions:
+        - Integration architecture accounts for third-party rate limits, quotas, and network timeouts.
+        - Asynchronous polling or webhook callbacks are utilized where external calls have variable latency.
+      issue_conditions:
+        - Core synchronous user workflow blocks on a third-party API known to have multi-second response latencies.
+        - Architecture exceeds third-party API rate limits under normal anticipated production load.
+      required_context:
+        - External integration specifications.
+        - Third-party API rate limits or SLAs.
+      optional_context:
+        - Partner interface contracts.
+      standalone_assessable_when: External integration flows and target APIs are documented.
+      not_assessable_conditions:
+        - Third-party API specifications not provided.
+      not_applicable_conditions:
+        - System is completely standalone with zero external dependencies.
+      evidence_expectations:
+        - Excerpt showing integration design contrasted with external rate limit constraints.
+      scope_boundaries:
+        in_scope: Technical viability of integration mechanism.
+        delegated_to_other_skills:
+          - Business risk and vendor contract reliability $->$ fr.dependency-analysis
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-04"]
+
+  - criterion_id: TCF-05
+    statement: "Specified third-party technologies, libraries, and frameworks are mature, actively maintained, and production-ready for the intended mission criticality, avoiding unproven bleeding-edge dependencies without explicit prototyping evidence."
+    rationale: "Relying on unproven, abandoned, or alpha-stage frameworks for core mission-critical functionality introduces extreme maintenance and stability risks (SRC-0014). Production feasibility requires an active ecosystem, security patch maintenance, and proven stability."
+    applies_to: [architecture-document, detailed-design]
+    default_severity_hint: minor
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0014, locator: "Technology Obsolescence and Maturity Risk" }
+    origin_note: "Standard architectural risk management principle."
+    synthesis_note: |
+      name: technology-maturity-support
+      evaluation_objective: Verify that core frameworks and dependencies are sufficiently mature and supported for production use.
+      pass_conditions:
+        - Core frameworks have stable major releases, active community or commercial support, and clear documentation.
+        - Bleeding-edge or experimental components are backed by an existing proof-of-concept.
+      issue_conditions:
+        - Core business architecture depends on an abandoned open-source project or experimental alpha library without fallback.
+      required_context:
+        - Bill of materials or proposed technology stack.
+      optional_context:
+        - Vendor support agreements.
+      standalone_assessable_when: Technology stack versions are named.
+      not_assessable_conditions:
+        - Technology stack not named.
+      not_applicable_conditions: []
+      evidence_expectations:
+        - Citation of abandoned or experimental library mandated in production path.
+      scope_boundaries:
+        in_scope: Production maturity and active support.
+        delegated_to_other_skills:
+          - Alternative technology evaluation $->$ fr.technology-fit
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01"]
+
+  - criterion_id: TCF-06
+    statement: "High-risk technical tradeoffs, architectural spikes, and critical feasibility questions have documented resolution paths, fallback plans, or verifiable mitigation criteria before production commitment."
+    rationale: "Feasibility is not a binary pass/fail but an evidence-based continuum (SRC-0003, SRC-0006). When an architecture relies on unverified technical assumptions, feasibility can only be conditional upon explicit spikes or fallback designs."
+    applies_to: [srs, architecture-document, basic-design, detailed-design]
+    default_severity_hint: major
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Technical Trade Studies)" }
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 (Feasibility Tradeoffs)" }
+    origin_note: "System analysis practice for feasibility assessment."
+    synthesis_note: |
+      name: technical-blocker-tradeoff-resolution
+      evaluation_objective: Formulate the feasibility verdict by evaluating whether critical technical blockers have documented resolutions or if they invalidate feasibility.
+      pass_conditions:
+        - All identified technical risks have viable mitigation strategies.
+        - Critical unverified assumptions are accompanied by planned technical spikes.
+      issue_conditions:
+        - Unresolved technical blockers remain with no viable engineering path forward.
+        - Architecture relies on conflicting assumptions with no trade study or fallback design.
+      required_context:
+        - Risk register or documented architectural assumptions.
+      optional_context:
+        - POC findings or spike reports.
+      standalone_assessable_when: Architectural assumptions and risk considerations are documented.
+      not_assessable_conditions:
+        - Architectural assumptions and constraints omitted.
+      not_applicable_conditions: []
+      evidence_expectations:
+        - Unresolved technical blocker citation.
+      scope_boundaries:
+        in_scope: Technical feasibility blocker resolution.
+        delegated_to_other_skills:
+          - Probability x Impact project risk scoring $->$ fr.risk-assessment
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-02"]
