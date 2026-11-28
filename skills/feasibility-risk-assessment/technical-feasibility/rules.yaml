@@ -1,0 +1,191 @@
+# Analysis & Comparison Rules — Skill: fr.technical-feasibility (Schema: schemas/definitions/analysis-rule.schema.json)
+# Operational detection methods and false-positive gates for criteria TCF-01..TCF-06.
+
+owner:
+  owner_type: skill
+  owner_id: fr.technical-feasibility
+  owner_version: 0.1.0
+
+rules:
+  - rule_id: TCF-R001
+    rule_type: comparison
+    statement: "Two-set constraint reconciliation: diff proposed technology choices against mandatory project technical constraints and corporate policies."
+    inputs: [proposed_tech_stack, project_technical_constraints]
+    method: |
+      criterion_id: TCF-01
+      source_type: base-standard
+      normative_level: normative-standard
+      detection_approach: constraint-reconciliation-diff
+      applicable_languages: ["all"]
+      applicable_artifacts: [srs, architecture-document, detailed-design]
+      evaluation_steps:
+        - "1. Extract the list of proposed runtimes, frameworks, persistence engines, and hosting platforms."
+        - "2. Extract declared project technical constraints (mandatory technologies, forbidden runtimes, compliance rules)."
+        - "3. Compare proposed choices against constraints: if a proposed component directly violates an explicit constraint (e.g., mandates cloud hosting when on-premise is mandatory), flag Issue against TCF-01."
+        - "4. Check for environmental mismatch (e.g., solution requires WebSocket protocol but corporate proxy forbids WebSocket connections)."
+      evidence_expectations: "Two-part excerpt: (1) project constraint specification and (2) proposed design passage demonstrating violation."
+      false_positive_considerations:
+        - "When the architecture document includes an approved constraint waiver or architectural decision record (ADR) justifying the exception, mark Compliant with an informational note."
+      exceptions:
+        - "Documented pilot or experimental features deployed in isolated environments."
+    rationale: "Constraint compliance is a non-negotiable prerequisite for technical feasibility."
+    authority_level: official-standard
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Technical Requirements Definition — valid constraints)" }
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 (constraint verification)" }
+    origin_note: "Derived from standard systems engineering constraint verification practices."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-02"]
+
+  - rule_id: TCF-R002
+    rule_type: comparison
+    statement: "Engineering capability and complexity gap analysis: compare proposed architectural paradigms against the documented skills and operational tooling of the team."
+    inputs: [architecture_complexity_profile, team_capabilities, operational_tooling]
+    method: |
+      criterion_id: TCF-02
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: capability-complexity-gap-analysis
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document, detailed-design]
+      evaluation_steps:
+        - "1. Review technical complexity of proposed paradigms (e.g., distributed consensus, custom reactive streams, event sourcing)."
+        - "2. Review documented team skillset and operational maturity."
+        - "3. Identify major competence gaps (e.g., team has only basic REST CRUD experience, but architecture mandates full custom CQRS and event sourcing without training)."
+        - "4. If complexity gap introduces severe execution risk without planned training or external consulting, record Issue against TCF-02."
+      evidence_expectations: "Contrasted excerpts showing high architectural complexity versus documented team skillset."
+      false_positive_considerations:
+        - "Adoption of managed cloud services (e.g., managed AWS SQS rather than managing bare-metal Kafka clusters) significantly lowers operational burden and passes."
+        - "Documented vendor onboarding or training budget mitigates competence gaps."
+      exceptions:
+        - "Internal incubation teams or advanced research teams."
+    rationale: "ATAM methodology identifies team-complexity mismatch as a primary driver of technical project failure."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0014, locator: "CMU/SEI-2000-TR-004 (Organizational Capability)" }
+    origin_note: "Standard ATAM risk assessment procedure."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-03"]
+
+  - rule_id: TCF-R003
+    rule_type: analysis
+    statement: "Performance and scalability execution plausibility check: verify whether stated performance targets are achievable given the proposed architectural topology."
+    inputs: [performance_targets, architectural_topology, network_latency_budget]
+    method: |
+      criterion_id: TCF-03
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: latency-budget-and-throughput-sanity-check
+      applicable_languages: ["all"]
+      applicable_artifacts: [srs, architecture-document, detailed-design]
+      evaluation_steps:
+        - "1. Extract declared latency and throughput SLOs (e.g., p99 response time $<= 50$ms)."
+        - "2. Calculate cumulative theoretical latency across network hops, serialization, and database queries."
+        - "3. If target latency is mathematically unachievable under the proposed synchronous multi-datacenter topology, record Issue against TCF-03."
+        - "4. Verify database write throughput limits against projected peak traffic."
+      evidence_expectations: "Calculated latency budget breakdown contrasted with declared SLO."
+      false_positive_considerations:
+        - "In-memory caching tiers (Redis/Memcached) with proven hit-rate assumptions can legitimately meet tight latency budgets."
+      exceptions:
+        - "Internal asynchronous batch processing where latency is non-critical."
+    rationale: "Unrealistic performance targets lead to architectural redesign late in development."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Feasibility within constraints)" }
+      - { source_id: SRC-0014, locator: "Performance Risk Tradeoffs" }
+    origin_note: "Latency budget analysis adopted from distributed systems performance engineering."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-04"]
+
+  - rule_id: TCF-R004
+    rule_type: analysis
+    statement: "External integration viability check: evaluate third-party API dependencies against network reliability, rate limits, and failure modes."
+    inputs: [integration_design, third_party_api_specifications, rate_limits]
+    method: |
+      criterion_id: TCF-04
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: third-party-rate-limit-and-sla-audit
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document, detailed-design, api-spec]
+      evaluation_steps:
+        - "1. Identify all external third-party API dependencies in the critical transaction path."
+        - "2. Compare expected system transaction volume against external API rate limits and quotas."
+        - "3. Check handling of third-party outages or high latency."
+        - "4. If architecture mandates synchronous blocking calls exceeding external rate limits or lacking timeout safeguards, record Issue against TCF-04."
+      evidence_expectations: "Excerpts showing external call design and corresponding rate limit/timeout documentation."
+      false_positive_considerations:
+        - "Enterprise volume tier agreements with increased rate limits eliminate quota bottlenecks."
+      exceptions:
+        - "Mocked or simulated external endpoints during development phases."
+    rationale: "External API rate limits and network vagaries frequently cause production failure if not engineered defensively."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 (external interface feasibility)" }
+    origin_note: "Standard integration feasibility check."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-04"]
+
+  - rule_id: TCF-R005
+    rule_type: analysis
+    statement: "Technology maturity audit: scan proposed third-party dependencies for unproven, abandoned, or alpha-stage frameworks."
+    inputs: [technology_stack, dependency_versions, license_and_maintenance_status]
+    method: |
+      criterion_id: TCF-05
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: dependency-maturity-and-lifecycle-scan
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document, detailed-design]
+      evaluation_steps:
+        - "1. Inspect named libraries and frameworks for release stability (v1.0+, LTS status)."
+        - "2. Identify unproven bleeding-edge libraries (e.g., 0.1.x alpha packages) used for core business capabilities."
+        - "3. If core architecture mandates an abandoned or experimental dependency without fallback or spike evidence, record Issue against TCF-05."
+      evidence_expectations: "Dependency name, version, and maintenance/maturity evidence."
+      false_positive_considerations:
+        - "Experimental libraries used strictly for optional or non-critical features do not invalidate feasibility."
+      exceptions:
+        - "Documented research prototypes."
+    rationale: "Production systems require stable, maintained dependencies to ensure security and long-term viability."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0014, locator: "Technology Obsolescence and Maturity Risk" }
+    origin_note: "Standard technical risk management practice."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01"]
+
+  - rule_id: TCF-R006
+    rule_type: analysis
+    statement: "Technical blocker evaluation and feasibility verdict formulation: synthesize findings into an evidence-based feasibility dimension verdict."
+    inputs: [finding_inventory, project_context_constraints, unresolved_questions]
+    method: |
+      criterion_id: TCF-06
+      source_type: base-standard
+      normative_level: normative-standard
+      detection_approach: feasibility-verdict-synthesis
+      applicable_languages: ["all"]
+      applicable_artifacts: [srs, architecture-document, basic-design, detailed-design]
+      evaluation_steps:
+        - "1. Aggregate all findings produced by TCF-R001 through TCF-R005."
+        - "2. If any finding is classified as critical (e.g., direct violation of mandatory constraints or unresolvable blocker) with high confidence -> formulate verdict: not-feasible."
+        - "3. If mandatory constraints or team capabilities were missing from the package -> formulate verdict: insufficient-evidence, accompanied by specific unresolved_questions."
+        - "4. If technical issues exist but have planned mitigation spikes or acceptable workarounds -> formulate verdict: conditionally-feasible with explicit conditions."
+        - "5. If all criteria pass cleanly with verified evidence -> formulate verdict: feasible."
+      evidence_expectations: "Synthesis of findings and project constraints justifying the feasibility verdict."
+      false_positive_considerations:
+        - "Do not declare not-feasible based solely on minor design observations or easily remediable code-level issues."
+      exceptions: []
+    rationale: "Provides the structured aggregation rules required by capabilities/feasibility-risk/CAPABILITY.md."
+    authority_level: official-standard
+    source_refs:
+      - { source_id: SRC-0003, locator: "Section 4.2 (Technical Trade Studies)" }
+      - { source_id: SRC-0006, locator: "Clause 6.4.4 (Feasibility Tradeoffs)" }
+    origin_note: "Implements VR-FR-001 through VR-FR-005 verdict rules from capabilities/feasibility-risk."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#TCF-GTC-01", "examples/golden-test-cases.yaml#TCF-GTC-02"]

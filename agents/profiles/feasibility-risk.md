@@ -29,3 +29,4 @@ Dimensions: Requirement Feasibility · Technical Feasibility · Implementation R
 ## 3. Ghi chú thực thi
 - Phụ thuộc: Findings/early signals từ `document-quality` (có thể khởi động sớm cho phần scope đã đủ input — Phase 5).
 - Có thể dùng thêm Skill của domain khác (ví dụ `sa.distributed-systems`) khi Orchestrator xác định cần; ghi rõ trong Assignment.
+- **Hợp đồng Output & Không tạo Finding:** Profile này tuân thủ nghiêm ngặt `finding_categories: []` — `solution-assessor` không tạo Document Finding mới. Kết quả đánh giá kỹ thuật và ràng buộc được xuất qua `feasibility_assessment` (`feasibility-assessment.schema.json`) và `risks[]` (`risk.schema.json`). Các Finding tài liệu từ các profile trước được tham chiếu qua `finding_ids[]`.

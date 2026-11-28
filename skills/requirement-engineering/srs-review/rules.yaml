@@ -217,7 +217,7 @@ rules:
       exceptions:
         - "Documents without a feature overview section: rule not applicable (SRV-01 first decides whether the overview is mandatory here)."
     rationale: "Feature-organization correspondence is the structural backbone readers use for coverage; breaks here hide entire feature regions from review (SRC-0010 outline convention 2.2->3.x; SRC-0011 organizing by feature)."
-    authority_level: official-standard
+    authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0010, locator: "Chapter 2 product-functions to Chapter 3 system-features correspondence convention (outline-level recall only)" }
       - { source_id: SRC-0011, locator: "Organizing an SRS by feature (memory-based recall)" }

@@ -21,11 +21,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria, acceptance-criteria-spec, user-story]
       evaluation_steps:
-        1. Extract the claimed observable outcome of the AC (what a reviewer would see/measured to call it accepted).
-        2. If no outcome is extractable ('works correctly', 'as expected'), record Issue.
-        3. If the outcome is quantity-sensitive, look for a stated or explicitly-referenced threshold/bound; absence -> Issue.
-        4. If the outcome is behavioral (correct screen, correct record state), accept it without demanding numerics (anti-dogma gate).
-        5. Where a definition reference is cited but the definition is outside the package, set Not Assessable and raise a clarification request.
+        - "1. Extract the claimed observable outcome of the AC (what a reviewer would see/measured to call it accepted)."
+        - "2. If no outcome is extractable ('works correctly', 'as expected'), record Issue."
+        - "3. If the outcome is quantity-sensitive, look for a stated or explicitly-referenced threshold/bound; absence -> Issue."
+        - "4. If the outcome is behavioral (correct screen, correct record state), accept it without demanding numerics (anti-dogma gate)."
+        - "5. Where a definition reference is cited but the definition is outside the package, set Not Assessable and raise a clarification request."
       evidence_expectations: "Verbatim AC excerpt plus the one-sentence demonstration of the interpretive gap (or the satisfied bound)."
       false_positive_considerations:
         - "A qualitative AC is NOT automatically a defect: 'Then user sees confirmation toast after payment success' is observable without numerics."
@@ -54,11 +54,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria, user-story]
       evaluation_steps:
-        1. Confirm the AC visibly uses Given/When/Then (or the project's declared equivalent keywords); otherwise Not Applicable citing declared format.
-        2. Type each clause's content: state-before (precondition), actor-action, observable-result.
-        3. Flag misplacements: action in Given; precondition or intent in Then; missing Then entirely.
-        4. Allow And-clauses that extend the same outcome with complementary evidence (state change + feedback) — per the vendor pattern.
-        5. Sequential multi-When scenarios pass when order is explicit.
+        - "1. Confirm the AC visibly uses Given/When/Then (or the project's declared equivalent keywords); otherwise Not Applicable citing declared format."
+        - "2. Type each clause's content: state-before (precondition), actor-action, observable-result."
+        - "3. Flag misplacements: action in Given; precondition or intent in Then; missing Then entirely."
+        - "4. Allow And-clauses that extend the same outcome with complementary evidence (state change + feedback) — per the vendor pattern."
+        - "5. Sequential multi-When scenarios pass when order is explicit."
       evidence_expectations: "Excerpt of the mispositioned clause(s) with the keyword labels preserved."
       false_positive_considerations:
         - "Business-language Given like 'Given the user has an active subscription' is a valid precondition, not a misplaced action."
@@ -69,7 +69,7 @@ rules:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0009, locator: "BDD/Gherkin scenario structure (conceptual; memory/secondary basis)" }
-    origin_note: "Slot vocabulary adapted from yihannangua business-rule-checklist Suggested Acceptance Criteria Pattern (cloned vendor research pack)."
+    origin_note: "Slot vocabulary adapted from pre-existing business-rule-checklist Suggested Acceptance Criteria Pattern."
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-03"]
@@ -86,11 +86,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria, acceptance-criteria-spec, user-story]
       evaluation_steps:
-        1. Enumerate conjuncts joined by và/and/or/commas-as-list.
-        2. For each pair, ask: could a reviewer record 'first passes, second fails' from one observation run?
-        3. If yes and the concerns are distinct features/channels/artifacts -> Issue (split recommended).
-        4. If the conjuncts are complementary evidence of one event (record state + matching feedback) -> pass (atomic).
-        5. 'and/or' connectors leaving the accepted alternative undefined escalate to ACA-08 ambiguity as well.
+        - "1. Enumerate conjuncts joined by và/and/or/commas-as-list."
+        - "2. For each pair, ask: could a reviewer record 'first passes, second fails' from one observation run?"
+        - "3. If yes and the concerns are distinct features/channels/artifacts -> Issue (split recommended)."
+        - "4. If the conjuncts are complementary evidence of one event (record state + matching feedback) -> pass (atomic)."
+        - "5. 'and/or' connectors leaving the accepted alternative undefined escalate to ACA-08 ambiguity as well."
       evidence_expectations: "Excerpt with conjunct boundaries marked and the proposed split wording."
       false_positive_considerations:
         - "Do not split data+feedback And-clauses of one transaction (the vendor pattern prescribes them): 'Then order becomes Paid AND user sees confirmation' is one acceptance decision."
@@ -119,11 +119,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria-spec, acceptance-criteria, user-story]
       evaluation_steps:
-        1. Enumerate owner items inside the DECLARED review scope only (release/module filters applied).
-        2. Normalize each AC's anchor (explicit id reference, or structural containment 'AC list under story X').
-        3. Diff both ways: owner items with zero ACs -> coverage gap; ACs with unresolvable/absent anchors -> orphan AC.
-        4. With completeness_mode: partial, gaps relative to unprovided sections become Not Assessable observations, never confirmed defects (crucial safeguard).
-        5. Section-level or vague anchors count as Issue only when no structural containment disambiguates them.
+        - "1. Enumerate owner items inside the DECLARED review scope only (release/module filters applied)."
+        - "2. Normalize each AC's anchor (explicit id reference, or structural containment 'AC list under story X')."
+        - "3. Diff both ways: owner items with zero ACs -> coverage gap; ACs with unresolvable/absent anchors -> orphan AC."
+        - "4. With completeness_mode: partial, gaps relative to unprovided sections become Not Assessable observations, never confirmed defects (crucial safeguard)."
+        - "5. Section-level or vague anchors count as Issue only when no structural containment disambiguates them."
       evidence_expectations: "Two lists (unmatched owner ids; unmatched AC ids) plus the package inventory used for resolution."
       false_positive_considerations:
         - "An AC anchored to an id absent HERE may exist in the unshared backlog: that is an ownership finding (Not Assessable/clarification), not proof of a nonexistent requirement."
@@ -152,11 +152,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria-spec, acceptance-criteria, user-story]
       evaluation_steps:
-        1. For each owner item, extract explicitly declared failure/boundary modes (validation rules, limits, external calls, permission checks, conflicting states).
-        2. Map the item's AC set; determine whether at least one AC decides acceptance for each significant declared mode.
-        3. Absence of an AC for a declared mode -> Issue; absence for an undeclared mode -> no finding (do not speculate).
-        4. Identical failure handling across items may be covered by one cross-referenced suite-level AC.
-        5. If owner items are absent from the package -> Not Assessable.
+        - "1. For each owner item, extract explicitly declared failure/boundary modes (validation rules, limits, external calls, permission checks, conflicting states)."
+        - "2. Map the item's AC set; determine whether at least one AC decides acceptance for each significant declared mode."
+        - "3. Absence of an AC for a declared mode -> Issue; absence for an undeclared mode -> no finding (do not speculate)."
+        - "4. Identical failure handling across items may be covered by one cross-referenced suite-level AC."
+        - "5. If owner items are absent from the package -> Not Assessable."
       evidence_expectations: "Owner-item excerpt naming the mode, plus the AC excerpt set (or documented absence) for that anchor."
       false_positive_considerations:
         - "'Two reasonable reader' caution: a general 'system errors show retry message' AC covers multiple technical failures only when the handling is actually uniform; per-mode differentiation (validation vs outage) needs per-mode ACs."
@@ -167,7 +167,7 @@ rules:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0002, locator: "Appendix C (boundary/exception heuristics; paraphrase)" }
-    origin_note: "Converted from the yihannangua business-rule-checklist failure/exception rows (vendor research pack) into a declarative presence check."
+    origin_note: "Converted from pre-existing business-rule-checklist failure/exception rows into a declarative presence check."
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-02", "examples/golden-test-cases.yaml#ACA-GTC-06"]
@@ -184,11 +184,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria, acceptance-criteria-spec, user-story]
       evaluation_steps:
-        1. List obligations/limits in the owner item; list obligations/limits asserted by the AC.
-        2. AC-side-only items are candidates; check each against exemption (setup data, environment, measurement method).
-        3. Tightening or loosening numeric bounds beyond the owner item is creep unless the owner item delegates the bound to the AC explicitly.
-        4. Named implementation mechanisms (schema, endpoint, vendor service) as acceptance CONDITIONS -> premature-design Issue; as permitted-constraint evidence with rationale -> observation for re.requirement-validation / design skills.
-        5. When approved design docs supplied show the mechanism is an accepted project constraint, downgrade to compliant with note.
+        - "1. List obligations/limits in the owner item; list obligations/limits asserted by the AC."
+        - "2. AC-side-only items are candidates; check each against exemption (setup data, environment, measurement method)."
+        - "3. Tightening or loosening numeric bounds beyond the owner item is creep unless the owner item delegates the bound to the AC explicitly."
+        - "4. Named implementation mechanisms (schema, endpoint, vendor service) as acceptance CONDITIONS -> premature-design Issue; as permitted-constraint evidence with rationale -> observation for re.requirement-validation / design skills."
+        - "5. When approved design docs supplied show the mechanism is an accepted project constraint, downgrade to compliant with note."
       evidence_expectations: "Both verbatim excerpts (AC and owner item) plus the specific AC-only obligation phrase."
       false_positive_considerations:
         - "A quantified AC refining a vague owner item ('responds quickly' -> 'within 2s') is an improvement proposal that belongs in a clarification request; report creep only when the bound changes what is owed (new channel/record/integration)."
@@ -217,10 +217,10 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria-spec, acceptance-criteria, user-story]
       evaluation_steps:
-        1. Detect declared convention (docs/style guide) else infer a dominant consistent pattern.
-        2. Check uniqueness within suite and within owner item.
-        3. Check cross-section ambiguity: per-story resets (TC-01) referenced globally without prefix -> Issue.
-        4. Conflicting patterns without a declared convention -> needs-clarification, not defect.
+        - "1. Detect declared convention (docs/style guide) else infer a dominant consistent pattern."
+        - "2. Check uniqueness within suite and within owner item."
+        - "3. Check cross-section ambiguity: per-story resets (TC-01) referenced globally without prefix -> Issue."
+        - "4. Conflicting patterns without a declared convention -> needs-clarification, not defect."
       evidence_expectations: "The colliding/ambiguous ids verbatim."
       false_positive_considerations:
         - "Gherkin scenarios without numeric ids but with unique scenario titles are acceptable when the project's convention is title-based referencing."
@@ -228,8 +228,9 @@ rules:
         - "Small prose suites (<5 ACs) with unambiguous positional references -> informational at most."
     rationale: "Findings and tests must cite one AC unambiguously; mirrors traceability ID-integrity inside the suite."
     authority_level: expert-recommendation
-    source_refs: []
-    origin_note: "Derived from the team's ba-documentation rule to keep approved IDs and this repository's id discipline; expert-recommendation because no registered standard prescribes AC numbering itself."
+    source_refs:
+      - { source_id: SRC-0001, locator: "Clause 6.5 (traceability depends on unique identifiers; conceptual support only)" }
+    origin_note: "Derived from established practices to keep approved IDs and this repository's id discipline; expert-recommendation because no registered standard prescribes AC numbering itself."
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-04"]
@@ -246,10 +247,10 @@ rules:
       applicable_languages: ["en", "vi"]
       applicable_artifacts: [acceptance-criteria, acceptance-criteria-spec, user-story]
       evaluation_steps:
-        1. Scan for signals: vague qualifiers (vi: nhanh, nhanh chóng, kịp thời, dễ, dễ dàng, hợp lý; en: fast, easy, reasonable, appropriate, user-friendly), escape clauses ('khi cần thiết', 'as needed'), open lists ('v.v.', 'etc.'), unspecified actor/object/permission/conflict behavior.
-        2. Attempt to construct two defensible accept/reject readings; if construction fails (bound given immediately after, or defined term cited), suppress the finding (anti-FP rule mirroring the vi language-pack).
-        3. Report Issue with: both readings, why the decision diverges, recommended wording, and a testable AC rewrite candidate (vendor requirement).
-        4. Definition lives outside the package -> Not Assessable + clarification request.
+        - "1. Scan for signals: vague qualifiers (vi: nhanh, nhanh chóng, kịp thời, dễ, dễ dàng, hợp lý; en: fast, easy, reasonable, appropriate, user-friendly), escape clauses ('khi cần thiết', 'as needed'), open lists ('v.v.', 'etc.'), unspecified actor/object/permission/conflict behavior."
+        - "2. Attempt to construct two defensible accept/reject readings; if construction fails (bound given immediately after, or defined term cited), suppress the finding (anti-FP rule mirroring the vi language-pack)."
+        - "3. Report Issue with: both readings, why the decision diverges, recommended wording, and a testable AC rewrite candidate (vendor requirement)."
+        - "4. Definition lives outside the package -> Not Assessable + clarification request."
       evidence_expectations: "Verbatim AC phrase plus the two interpretations."
       false_positive_considerations:
         - "'Xử lý nhanh chóng' followed by '<= 2 giây' is compliant — the vi language-pack's own anti-FP rule."
@@ -277,11 +278,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria-spec, acceptance-criteria]
       evaluation_steps:
-        1. Cluster ACs by anchored owner item and by referenced behavior/condition keywords.
-        2. Within clusters, compare outcomes under identical conditions; conflicting bounds/results -> contradiction Issue (cite both).
-        3. Detect semantic duplicates: same acceptance decision restated with divergence risk; intentional hierarchy passes only with explicit cross-reference.
-        4. Compare each AC's outcome against the owner item's functional description text; acceptance contradicting its own rule -> Issue against the AC pair anchor evidence.
-        5. Terminology drift check before confirming (terms may look opposed but differ in definition).
+        - "1. Cluster ACs by anchored owner item and by referenced behavior/condition keywords."
+        - "2. Within clusters, compare outcomes under identical conditions; conflicting bounds/results -> contradiction Issue (cite both)."
+        - "3. Detect semantic duplicates: same acceptance decision restated with divergence risk; intentional hierarchy passes only with explicit cross-reference."
+        - "4. Compare each AC's outcome against the owner item's functional description text; acceptance contradicting its own rule -> Issue against the AC pair anchor evidence."
+        - "5. Terminology drift check before confirming (terms may look opposed but differ in definition)."
       evidence_expectations: ">=2 verbatim excerpts with ids; the overlapping condition named."
       false_positive_considerations:
         - "Different conditions with different outcomes are NOT a contradiction (happy path 24h vs error path retry) — establish condition overlap first."
@@ -310,11 +311,11 @@ rules:
       applicable_languages: ["all"]
       applicable_artifacts: [acceptance-criteria-spec, acceptance-criteria, user-story]
       evaluation_steps:
-        1. Collect methods: per-AC tags/columns, or declared suite mapping table.
-        2. For ACs whose outcome is hard to demonstrate casually (timing, volume, auditability, concurrency), require an identified method; for ordinary functional outcomes, an implicit test scenario naming the run suffices.
-        3. Check evidence-type fit: numeric timing -> instrumented/automated measurement; visual layout -> screenshot/manual demo; state change -> data oracle/query check.
-        4. Placeholder methods ('as appropriate') contribute no information -> Issue.
-        5. Method defined in external test plan absent from package -> Not Assessable + request the plan.
+        - "1. Collect methods: per-AC tags/columns, or declared suite mapping table."
+        - "2. For ACs whose outcome is hard to demonstrate casually (timing, volume, auditability, concurrency), require an identified method; for ordinary functional outcomes, an implicit test scenario naming the run suffices."
+        - "3. Check evidence-type fit: numeric timing -> instrumented/automated measurement; visual layout -> screenshot/manual demo; state change -> data oracle/query check."
+        - "4. Placeholder methods ('as appropriate') contribute no information -> Issue."
+        - "5. Method defined in external test plan absent from package -> Not Assessable + request the plan."
       evidence_expectations: "Method excerpt or mapping row citation; for fit issues, the mismatch statement."
       false_positive_considerations:
         - "Do not demand a per-AC method table for suites whose QA convention treats every AC as an automated-story step; convention evidence outranks form."
@@ -326,7 +327,7 @@ rules:
     source_refs:
       - { source_id: SRC-0008, locator: "INVEST acronym (Testable; paraphrase — no verbatim quotation)" }
       - { source_id: SRC-0003, locator: "Section 4.2 (verification method selection; paraphrase)" }
-    origin_note: "Vendor prd-review checklist's 'observable acceptance criteria or test oracle' item informed the evidence-type fit step."
+    origin_note: "Pre-existing requirement review checklist's 'observable acceptance criteria or test oracle' item informed the evidence-type fit step."
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-08"]

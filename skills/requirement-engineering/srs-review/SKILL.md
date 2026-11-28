@@ -58,7 +58,7 @@ The outline baseline used by this Skill is the project's adopted SRS template; w
 | **Document skeleton: required sections present & non-empty; front matter & revision history; TOC/heading/internal-reference integrity; interface/NFR/feature/data structural homes; feature-list ↔ section allocation; referenced-documents/footnotes/appendices resolution; whole-section placeholders; section-level design leakage** | **`re.srs-review` (THIS SKILL)** | Properties of the SRS **as a document**, assessable from its structure and reference apparatus. |
 | Quality of a referenced external document (an ICD, the ERD itself, a policy doc's content) | That document's own review under the matching skill | `re.srs-review` only checks that the reference **resolves** (exists / is catalogued). |
 | Correctness of diagrams (ERD/UML content) | `md.erd`, `md.uml` (Planned) | This skill checks a data-description section/reference **exists**, not diagram semantics. |
-| Use Case flow depth; Acceptance Criteria suites | `re.use-case-analysis`, `re.acceptance-criteria` (Planned) | Delegation table §3. |
+| Use Case flow depth; Acceptance Criteria suites | `re.use-case-analysis`, `re.acceptance-criteria` (`draft 0.1.0`) | Delegation table §3. |
 
 ---
 
@@ -92,7 +92,7 @@ Defined in [`rules.yaml`](rules.yaml):
 | `SRV-R007` | `SRV-05` | `analysis` | `engineering-best-practice` | Declared ID-Scheme Conformity Scan (document-wide) |
 | `SRV-R008` | `SRV-06` | `comparison` | `normative-standard` | **Two-artifact** Reference-List ↔ Corpus-Inventory Resolution |
 | `SRV-R009` | `SRV-06` | `comparison` | `engineering-best-practice` | Appendix Bidirectional Reference Check |
-| `SRV-R010` | `SRV-07` | `engineering-best-practice` | `engineering-best-practice` | Section-Level Placeholder / Template-Scaffolding Scan |
+| `SRV-R010` | `SRV-07` | `analysis` | `engineering-best-practice` | Section-Level Placeholder / Template-Scaffolding Scan |
 | `SRV-R011` | `SRV-08` | `analysis` | `engineering-best-practice` | Section-Role vs. Content-Type (Design-Leak) Check |
 
 > **Two-artifact evidence contract (`SRV-R008`):** a confirmed finding of the class *"referenced document missing from corpus"* MUST cite (1) the SRS-side reference entry (excerpt + locator) **and** (2) the review-corpus inventory evidence of non-resolution (excerpt / search scope). If no corpus inventory was supplied, the check is `Not Assessable` — the document may simply not have been uploaded; calling it "missing" without the second artifact is a contract violation.
@@ -110,8 +110,8 @@ When an Agent executing `re.srs-review` encounters evidence outside document str
 | Duplicate or contradictory requirements; declared-scope coverage by the requirement set; deferred clusters inside populated sections | No | `re.requirement-set-quality` (`RSQ-01`..`RSQ-06`) | `draft` (`0.1.0`) |
 | Requirements not matching stakeholder needs/objectives; gold-plating | No | `re.requirement-validation` (`RVAL-01`..`RVAL-06`) | `draft` (`0.1.0`) |
 | RTM / cross-layer trace links, ID collisions as trace endpoints | No | `re.requirement-traceability` (`RTR-01`..`RTR-06`) | `draft` (`0.1.0`) |
-| Detailed Use Case flows | No | `re.use-case-analysis` | `planned` |
-| Acceptance Criteria suites | No | `re.acceptance-criteria` | `planned` |
+| Detailed Use Case flows | No | `re.use-case-analysis` | `draft` (`0.1.0`) |
+| Acceptance Criteria suites | No | `re.acceptance-criteria` | `draft` (`0.1.0`) |
 | Content correctness of referenced ERD/UML artifacts | No | `md.erd`, `md.uml` | `planned` |
 
 > **Rule:** never declare a hard dependency (`depends_on`) on a `planned` Skill. Delegation is a recommendation inside the Finding or Review Result. This Skill declares `depends_on: []` — it can run before or after any sibling skill.
@@ -186,8 +186,8 @@ Compatible with `schemas/common/finding.schema.json` and `schemas/runtime/review
 
 | source_id | Title | Version/Edition | authority_level | Verification / Access Note |
 |---|---|---|---|---|
-| `SRC-0010` | IEEE Std 830-1998 — Recommended Practice for Software Requirements Specifications | 1998 | `official-standard` | **PROPOSED registration.** Superseded by ISO/IEC/IEEE 29148:2018 (`SRC-0001`). Content recalled at outline level only (Ch 1/2/3 + appendices); no sub-clause text quoted. |
-| `SRC-0011` | Wiegers & Gilbert, Software Requirements | 3rd edition, 2010 | `industry-best-practice` | **PROPOSED registration.** Memory-based recall; no verbatim quotation; treat locators as conceptual. |
+| `SRC-0010` | IEEE Std 830-1998 — Recommended Practice for Software Requirements Specifications | 1998 | `official-standard` | Registered in `knowledge/source-registry.yaml`. Superseded by ISO/IEC/IEEE 29148:2018 (`SRC-0001`). Content recalled at outline level only (Ch 1/2/3 + appendices); no sub-clause text quoted. |
+| `SRC-0011` | Wiegers & Gilbert, Software Requirements | 3rd edition, 2010 | `industry-best-practice` | Registered in `knowledge/source-registry.yaml`. Memory-based recall; no verbatim quotation; treat locators as conceptual. |
 | `SRC-0001` | ISO/IEC/IEEE 29148 — Requirements engineering | 2018 (Second edition) | `official-standard` | Registered; used at conceptual locators already phrased in the registry (Clauses 5.2.5/5.2.6). |
 | `SRC-0002` | NASA Systems Engineering Handbook — Appendix C | NASA/SP-2016-6105 Rev2 (2016) | `industry-best-practice` | Registered; TBD-elimination guidance at section granularity. |
 | `SRC-0003` | NASA Systems Engineering Handbook — Section 4.2 | NASA/SP-2016-6105 Rev2 (2016) | `industry-best-practice` | Registered; abstraction level & valid-constraint guidance. |
@@ -216,7 +216,7 @@ See Research Note: [`knowledge/research-notes/RN-0005-srs-review.md`](../../../k
 
 ## 13. Limitations & Documented Gaps
 
-1. **Proposed sources not yet registered:** `SRC-0010` and `SRC-0011` are **proposed** registry entries (paste-ready blocks delivered with this skill's hand-off report). Until `knowledge/source-registry.yaml` is updated by the maintainer, findings citing them carry `validation.status: unvalidated` and this limitation note. IEEE Std 830-1998 is superseded by ISO/IEC/IEEE 29148:2018 (`SRC-0001`) and is recalled at outline level only.
+1. **Registered sources status:** `SRC-0010` and `SRC-0011` are registered in `knowledge/source-registry.yaml` with null published_date and null local_path. IEEE Std 830-1998 is superseded by ISO/IEC/IEEE 29148:2018 (`SRC-0001`) and is recalled at outline level only; Wiegers & Gilbert (`SRC-0011`) is recalled on a memory basis.
 2. **Runtime execution limitation:** the Skill_Review system is at Foundation stage (`0.1.0`) without an automated runtime adapter; this Skill remains `draft` and all criteria/rules are `validation.status: unvalidated`.
 3. **Schema conventions inherited:** extended criterion metadata lives inside `synthesis_note` and rule metadata inside `method` (shared `additionalProperties: false` schemas are untouched — same documented gap as `re.requirement-quality` §13.3).
 4. **Rendered-layout checks out of scope:** page-number correctness, fonts, and layout styling of TOC/figures are not evaluated (structure only); Word/PDF pagination artifacts may need the `doc-parser` tool — if parsing loses the TOC or heading levels, report the missing tool/adapter in `limitations`, do not guess.

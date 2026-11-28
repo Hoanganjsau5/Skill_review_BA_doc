@@ -32,7 +32,7 @@ No Constraints section, no Assumptions & Dependencies section, no tailoring decl
 
 ## Example 4: Tailoring turns absence into compliance — false-positive prevention (`SRV-04`, `SRV-01` / SRV-R005)
 
-**Input Context.** Vietnamese SRS; §1.6 "Tài liệu cắt bớt (Tailoring)": "Không áp dụng: 3.1.2 Giao diện phần cứng và 3.1.4 Giao diện truyền thông — sản phẩm chỉ là web/mobile…". Sections 3.1.2/3.1.4 genuinely absent. Data description satisfied by reference: "3.4 Dữ liệu: xem ERD-TRIPMATE v2.1" (present in corpus inventory).
+**Input Context.** Vietnamese SRS; §1.6 "Tài liệu cắt bớt (Tailoring)": "Không áp dụng: 3.1.2 Giao diện phần cứng và 3.1.4 Giao diện truyền thông — sản phẩm chỉ là web/mobile…". Sections 3.1.2/3.1.4 genuinely absent. Data description satisfied by reference: "3.4 Dữ liệu: xem ERD-BOOKING v2.1" (present in corpus inventory).
 
 **Expected Assessment.** `SRV-04: Compliant`, zero findings. The pass_condition "class without applicable interface explicitly declared not-applicable with rationale" is met; flagging the absent sections would be the canonical tailoring false positive. SRV-06 Compliant too — the ERD pointer resolves in the corpus.
 
@@ -44,7 +44,7 @@ No Constraints section, no Assumptions & Dependencies section, no tailoring decl
 
 ## Example 6: Design leakage at REGION scale — and what it is not (`SRV-08` / SRV-R011; boundaries RQ-02, RSQ-06)
 
-**Input Context.** Chapter-3 preamble declares: "Chương này chỉ chứa yêu cầu, không chứa thiết kế — thiết kế thuộc SDD-TRIPMATE." Yet §3.9 "Thiết kế cơ sở dữ liệu" contains normative `CREATE TABLE` DDL, and §3.10 "Kiến trúc kỹ thuật" mandates "Spring Cloud Gateway, gRPC" as the ONLY content of the declared feature "Tích hợp cổng thanh toán". Separately, FR-61 (in an otherwise clean section) says "The system shall use a Redis cache for session storage."
+**Input Context.** Chapter-3 preamble declares: "Chương này chỉ chứa yêu cầu, không chứa thiết kế — thiết kế thuộc SDD-BOOKING." Yet §3.9 "Thiết kế cơ sở dữ liệu" contains normative `CREATE TABLE` DDL, and §3.10 "Kiến trúc kỹ thuật" mandates "Spring Cloud Gateway, gRPC" as the ONLY content of the declared feature "Tích hợp cổng thanh toán". Separately, FR-61 (in an otherwise clean section) says "The system shall use a Redis cache for session storage."
 
 **Expected Assessment.** `SRV-08: Issue` — two normative design REGIONS nested under a requirements-only chapter (two-part evidence: role declaration + design-region excerpt). The §3.10 substitution also means the gateway feature's WHAT is nowhere stated: recorded as an observation per SRV-R011 step 4, NOT as an invented `RSQ-02` set-completeness finding. FR-61's single premature-design statement belongs to `re.requirement-quality (RQ-02)`; if the issue were peer statements at mismatched abstraction *granularity*, that would be `re.requirement-set-quality (RSQ-06)`. Three neighbors, one document — the line is drawn by the unit of evaluation: statement → RQ, section region → SRV, set classification → RSQ.
 

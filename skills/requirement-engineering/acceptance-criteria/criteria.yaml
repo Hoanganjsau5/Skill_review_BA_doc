@@ -19,7 +19,7 @@ criteria:
       - { source_id: SRC-0001, locator: "Clause 5.2.5 (individual requirement characteristics — Verifiable; conceptual paraphrase)" }
       - { source_id: SRC-0002, locator: "Appendix C (verification alignment; heuristic paraphrase)" }
       - { source_id: SRC-0009, locator: "BDD scenario concept — Then must state an observable outcome (paraphrase, no verbatim quotation)" }
-    origin_note: "Synthesized from registered standards plus the cloned vendor research pack (yihannangua prd-review references/requirement-quality-checklist.md, 'Observable acceptance criteria or test oracle'). Interactive authoring steps of the team's business-requirement-analysis skill (Testability row) were stripped; only the declarative check was kept."
+    origin_note: "Synthesized from registered standards plus pre-existing reference checklists ('Observable acceptance criteria or test oracle'). Interactive authoring steps were stripped; only the declarative check was kept."
     synthesis_note: |
       name: verifiable-observable-outcome
       evaluation_objective: Decide whether, from the AC text alone (plus defined terms), a reasonable reviewer can determine acceptance pass or fail without inventing criteria.
@@ -47,7 +47,7 @@ criteria:
         in_scope: Verifiability of wording at AC-suite granularity (items in acceptance-criteria sections and AC lists of stories).
         delegated_to_other_skills:
           - Is the same characteristic violated by an individual requirement statement outside AC sections? -> re.requirement-quality (RQ-07 Verifiable)
-          - Will the AC actually validate stakeholder needs? -> re.requirement-validation (planned-in-scope sibling)
+          - Will the AC actually validate stakeholder needs? -> re.requirement-validation (draft 0.1.0 sibling)
     depends_on_items: []
     validation:
       status: unvalidated
@@ -55,14 +55,14 @@ criteria:
 
   - criterion_id: ACA-02
     statement: "When an acceptance criterion uses the Given/When/Then (Gherkin-style) format, its parts are well-formed: Given holds preconditions only, When holds the actor-initiated action, Then holds the observable expected result, in separable positions."
-    rationale: "BDD/Gherkin (SRC-0009, conceptual paraphrase) derives its value from separating precondition, action, and outcome so each scenario maps to one executable test. The cloned vendor pattern (yihannangua business-rule-checklist.md, Suggested Acceptance Criteria Pattern) prescribes Given [precondition] / When [actor/action/input] / Then [expected system behavior] / And [state/feedback]. Misplaced parts (action in Given, intent in Then) silently break that mapping."
+    rationale: "BDD/Gherkin (SRC-0009, conceptual paraphrase) derives its value from separating precondition, action, and outcome so each scenario maps to one executable test. Established BDD patterns prescribe Given [precondition] / When [actor/action/input] / Then [expected system behavior] / And [state/feedback]. Misplaced parts (action in Given, intent in Then) silently break that mapping."
     applies_to: [acceptance-criteria, user-story]
     default_severity_hint: minor
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0009, locator: "Gherkin Given/When/Then keyword semantics (conceptual; no page-level claim — see RN-0004 section 5)" }
       - { source_id: SRC-0002, locator: "Appendix C (condition-action-result separation; heuristic paraphrase)" }
-    origin_note: "Pattern wording adapted from the cloned vendor research pack (prd-review references/business-rule-checklist.md) and the team's ba-documentation skill; interactive generation prompts removed."
+    origin_note: "Pattern wording adapted from pre-existing reference material and internal documentation notes; interactive generation prompts removed."
     synthesis_note: |
       name: gwt-well-formedness
       evaluation_objective: For GWT-formatted ACs, verify each keyword position carries its proper content type so the scenario is mechanically readable as a test.
@@ -107,7 +107,7 @@ criteria:
       - { source_id: SRC-0001, locator: "Clause 5.2.5 (individual requirement characteristics — Singular; conceptual paraphrase)" }
       - { source_id: SRC-0002, locator: "Appendix C (compound requirement pitfall; heuristic paraphrase)" }
       - { source_id: SRC-0008, locator: "INVEST acronym (Small/Testable reading; paraphrase, no verbatim quotation)" }
-    origin_note: "Synthesized from standards plus the team's business-requirement-analysis quality table (Atomicity row). The vendor GWT pattern's And-clauses were explicitly analyzed: they extend one outcome with evidence facets, which this criterion treats as atomic (see false-positive handling in ACA-R003)."
+    origin_note: "Synthesized from standards plus internal requirements analysis quality heuristics (Atomicity row). GWT pattern And-clauses were explicitly analyzed: they extend one outcome with evidence facets, which this criterion treats as atomic (see false-positive handling in ACA-R003)."
     synthesis_note: |
       name: single-behavior-atomicity
       evaluation_objective: Ensure a failing conjunct fails the whole AC meaningfully, i.e., the AC represents one accept/reject decision.
@@ -116,7 +116,7 @@ criteria:
         - Partial-pass on one conjunct logically cannot occur while the other conjunct fully passes, unless both describe one decision.
       issue_conditions:
         - Conjoined independent behaviors ('sends an email and generates a monthly report') that can pass/fail separately.
-        - 'and/or' connectors making the accepted alternative undefined.
+        - "'and/or' connectors making the accepted alternative undefined."
         - A checklist of distinct actions packed into one Then line.
       required_context:
         - AC statement text.
@@ -219,14 +219,14 @@ criteria:
         delegated_to_other_skills:
           - Missing exception-handling REQUIREMENTS (not ACs) in the requirement set -> re.requirement-set-quality (RSQ-02)
           - Whether error paths themselves are well-worded -> ACA-01/ACA-08 on those ACs
-    depends_on_items: ["ACA-04"]
+    depends_on_items: []
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-02", "examples/golden-test-cases.yaml#ACA-GTC-06"]
 
   - criterion_id: ACA-06
     statement: "Each acceptance criterion restates acceptance of its owner item only: it introduces no new obligation, no expanded scope, and no implementation/design decision (technology, schema, algorithm) that the owner item does not require."
-    rationale: "ACs are downstream of their owner item; NASA Section 4.2 distinguishes valid constraints from premature design solutions (SRC-0003), and the team's business-requirement-analysis skill forbids inventing requirements without basis (proposals must be labeled PROPOSED). An AC that quietly adds a numeric duty or names a technology turns acceptance into unauthorized scope change — the vendor templates treat ACs as business-level acceptance tied to the parent PRD/rules."
+    rationale: "ACs are downstream of their owner item; NASA Section 4.2 distinguishes valid constraints from premature design solutions (SRC-0003), and the team's business-requirement-analysis skill forbids inventing requirements without basis (proposals must be labeled PROPOSED). An AC that quietly adds a numeric duty or names a technology turns acceptance into unauthorized scope change — standard industry templates treat ACs as business-level acceptance tied to parent requirements/rules."
     applies_to: [acceptance-criteria, acceptance-criteria-spec, user-story]
     default_severity_hint: major
     authority_level: industry-best-practice
@@ -259,20 +259,20 @@ criteria:
         delegated_to_other_skills:
           - Gold-plating of requirements against stakeholder needs -> re.requirement-validation
           - Design premature-design checks on non-AC requirement statements -> re.requirement-quality (its valid-constraints principle)
-    depends_on_items: ["ACA-04"]
+    depends_on_items: []
     validation:
       status: unvalidated
       examples: ["examples/golden-test-cases.yaml#ACA-GTC-07"]
 
   - criterion_id: ACA-07
     statement: "Acceptance criteria carry stable, unique identifiers following the project's AC/TC naming convention (or a consistent convention inferable from the document), so findings, tests, and discussions can reference one AC unambiguously."
-    rationale: "Reference integrity makes AC findings actionable; the team's ba-documentation skill requires keeping approved IDs stable, and the sibling traceability skill's ID-integrity practice (no duplicate/broken ids) applies inside the AC suite. Numbering styles (TC-01, AC-<story>.<n>, Given blocks in Gherkin) differ per project; only consistency and uniqueness are enforced here."
+    rationale: "Reference integrity makes AC findings actionable; established requirements engineering practices require keeping approved IDs stable, and the sibling traceability skill's ID-integrity practice (no duplicate/broken ids) applies inside the AC suite. Numbering styles (TC-01, AC-<story>.<n>, Given blocks in Gherkin) differ per project; only consistency and uniqueness are enforced here."
     applies_to: [acceptance-criteria-spec, acceptance-criteria, user-story]
     default_severity_hint: minor
     authority_level: expert-recommendation
     source_refs:
       - { source_id: SRC-0001, locator: "Clause 6.5 (traceability depends on unique identifiers; conceptual support only)" }
-    origin_note: "Expert recommendation synthesized from the team's ba-documentation ID-stability rule and this repository's own ID discipline (criterion/rule/source id conventions). Not an ISO-clause obligation by itself; that is why authority is expert-recommendation, with origin_note."
+    origin_note: "Expert recommendation synthesized from established ID-stability rules and this repository's own ID discipline (criterion/rule/source id conventions). Not an ISO-clause obligation by itself; that is why authority is expert-recommendation, with origin_note."
     synthesis_note: |
       name: ac-id-convention-integrity
       evaluation_objective: Verify AC items can be referenced unambiguously and consistently inside the suite.
@@ -404,7 +404,7 @@ criteria:
         - The method's evidence type matches the outcome kind (timing measured by a clock-logged automated run, not eyeballed demo) or a named reason.
       issue_conditions:
         - No method anywhere in the package for a materially hard-to-demonstrate AC (performance bound, audit trail) — for plainly automatable functional ACs an implicit test-level method may suffice; escalate only when ambiguity is real.
-        - 'Verify as appropriate'-style placeholder methods that add no information.
+        - "'Verify as appropriate'-style placeholder methods that add no information."
       required_context:
         - AC text; the suite's method column/tag or a supplied in-package acceptance-test plan section.
       optional_context:

@@ -11,9 +11,9 @@ sources:
   - { source_id: SRC-0001, version: "2018 (Second edition)", sections: ["Clause 5.2.5", "Clause 6.5"] }
   - { source_id: SRC-0002, version: "NASA/SP-2016-6105 Rev2", sections: ["Appendix C"] }
   - { source_id: SRC-0003, version: "NASA/SP-2016-6105 Rev2 (Section 4.2)", sections: ["Section 4.2"] }
-  - { source_id: SRC-0007, version: "Addison-Wesley, 2001 (proposed registration; knowledge from memory/secondary sources)", sections: ["Topic: use case essentials", "Topic: styles/abstraction levels", "Topic: extensions and failure scenarios"] }
+  - { source_id: SRC-0007, version: "2001 (first edition; publication month not independently verified)", sections: ["Topic: use case essentials", "Topic: styles/abstraction levels", "Topic: extensions and failure scenarios"] }
 last_verified_at: "2026-11-11"
-verified_by: "Skill System Architect"
+verified_by: null
 needs_reverification: false
 supersedes: null
 ---
@@ -50,16 +50,17 @@ This skill evaluates the quality of **use case specifications as behavioral requ
 - Duplicate/overlapping use cases **across the set**, scope coverage of the module, set organization → `re.requirement-set-quality` (RSQ).
 - RTM completeness, orphan/backward/forward/symmetry trace analysis → `re.requirement-traceability` (RTR-01..RTR-06).
 - Whether the goal matches stakeholder needs; gold-plating → `re.requirement-validation` (RVAL).
-- Deriving acceptance criteria/test cases from the flows → `re.acceptance-criteria` (planned).
-- Diagram syntax (UML use-case diagram correctness) → `modeling-diagrams` domain profiles.
+- Evaluating Acceptance Criteria suites attached to use cases/stories → `re.acceptance-criteria` (`draft` `0.1.0`).
+- Diagram syntax (UML use-case diagram correctness) → `modeling-diagrams` domain profiles (`planned`).
 
 ## 3. Skill Boundary and Delegation
 | Topic Observed | In this skill? | Delegate to | Current Registry Status |
 |---|---|---|---|
-| One flow step's wording is ambiguous/compound | No | `re.requirement-quality` (RQ-03/RQ-04) | draft |
-| Two UCs in the set clearly duplicate each other; module scope drift | No | `re.requirement-set-quality` | draft |
-| Full bidirectional trace matrix gaps; orphans | No | `re.requirement-traceability` | draft |
-| UC outcome vs stakeholder need mismatch | No | `re.requirement-validation` | draft |
+| One flow step's wording is ambiguous/compound | No | `re.requirement-quality` (RQ-03/RQ-04) | `draft` (`0.1.0`) |
+| Two UCs in the set clearly duplicate each other; module scope drift | No | `re.requirement-set-quality` | `draft` (`0.1.0`) |
+| Full bidirectional trace matrix gaps; orphans | No | `re.requirement-traceability` | `draft` (`0.1.0`) |
+| UC outcome vs stakeholder need mismatch | No | `re.requirement-validation` | `draft` (`0.1.0`) |
+| Acceptance Criteria suite quality for a UC | No | `re.acceptance-criteria` | `draft` (`0.1.0`) |
 | Missing extension for payment no-response; UC element gaps; design leakage | **Yes** | — | — |
 
 > Never declare a hard dependency (`depends_on`) on a `planned` Skill; delegation is recorded as recommendation. `depends_on: []` here is intentional even though delegation exists.
@@ -117,7 +118,7 @@ Findings carry `basis: { type: criterion, criterion_ref: { owner_type: skill, ow
 3. **Valid constraint vs premature design** (SRC-0003 §4.2, reused from `re.requirement-quality` principle set): business-perspective concreteness is fine; internal mechanism narration is not.
 4. **Qualitative-but-anchored outcomes pass verifiability** (SRC-0001 Clause 5.2.5 conceptual, SRC-0002 heuristics): no invented metrics.
 5. **No project-decision authority** (`skills/_template` rule): naming formats enforced only against a supplied convention or the corpus's dominant pattern (then improvement-suggestion only).
-6. **Never invent actors, UCs, or missing content** — local-pack guard carried into findings discipline: suggestions are labeled, evidence is quoted.
+6. **Never invent actors, UCs, or missing content** — anti-fabrication guard carried into findings discipline: suggestions are labeled, evidence is quoted.
 
 ## 9. Authoritative References
 | source_id | Title | Version | authority_level | Verification / Access Note |
@@ -125,7 +126,7 @@ Findings carry `basis: { type: criterion, criterion_ref: { owner_type: skill, ow
 | SRC-0001 | ISO/IEC/IEEE 29148:2018 | 2018 | official-standard | Conceptual level only, as worded in source-registry (Clauses 5.2.5, 6.5; no verbatim claims). |
 | SRC-0002 | NASA SE Handbook App. C | SP-2016-6105 Rev2 | industry-best-practice | Public; heuristics applied to flow steps. |
 | SRC-0003 | NASA SE Handbook §4.2 | SP-2016-6105 Rev2 | industry-best-practice | Public; abstraction/valid-constraint guidance. |
-| SRC-0007 | A. Cockburn, *Writing Effective Use Cases* | Addison-Wesley 2001 — **proposed, not yet in source-registry** | industry-best-practice | Knowledge from memory/secondary sources; full text not held; cited at topic level ("essentials", "styles levels", "extensions") — **no page or clause numbers claimed**. See RN-0003 §5. |
+| SRC-0007 | A. Cockburn, *Writing Effective Use Cases* | 2001 (first edition; registered in `source-registry.yaml`) | industry-best-practice | Knowledge from memory/secondary sources; full text not held (`local_path: null`); cited at topic level ("essentials", "styles levels", "extensions") — **no page or clause numbers claimed**. See RN-0003 §5. |
 
 See Research Note: [`../../../knowledge/research-notes/RN-0003-use-case-analysis.md`](../../../knowledge/research-notes/RN-0003-use-case-analysis.md).
 
@@ -149,7 +150,7 @@ See Research Note: [`../../../knowledge/research-notes/RN-0003-use-case-analysis
 A standard `review-result` (schemas/runtime/review-result.schema.json) with per-criterion statuses recorded via findings/rationales, `clarification_requests[]` for unsupplied comparison corpora, `early_feasibility_signals` untouched (feasibility belongs elsewhere), and `limitations[]` for representation/language gaps. No `criterion_evaluations[]` array exists in the current schema — statuses are expressed through the finding mapping in §7.
 
 ## 13. Limitations & Documented Schema Gaps
-- SRC-0007 is **proposed** and unregistered; registry edit and An's ruling are pending (see delivery report). Until registered, SKILL frontmatter cites it ahead of the shared registry — deliberate draft-status disclosure.
+- `SRC-0007` is registered in `knowledge/source-registry.yaml` with `local_path: null` and memory/secondary-source access disclosure; primary book text is not held in the repository and has not been independently verified (`verified_by: null`).
 - 29148 use-case-specific clauses are intentionally NOT cited (paywalled; not verified at clause level) — only the already-registered conceptual anchors.
 - `criterion.schema.json` / `analysis-rule.schema.json` are `additionalProperties: false`; extended metadata is kept inside `synthesis_note` / `method` block strings, matching `re.requirement-traceability` practice.
 - Validation status of every criterion/rule is `unvalidated` until Golden Tests are executed by the runtime (ADR-0004); the runtime is not yet present in this repo generation.

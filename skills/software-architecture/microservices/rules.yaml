@@ -1,0 +1,194 @@
+# Analysis & Comparison Rules — Skill: sa.microservices (Schema: schemas/definitions/analysis-rule.schema.json)
+# Operational detection methods and false-positive gates for criteria MSA-01..MSA-06.
+
+owner:
+  owner_type: skill
+  owner_id: sa.microservices
+  owner_version: 0.1.0
+
+rules:
+  - rule_id: MSA-R001
+    rule_type: analysis
+    statement: "Service decomposition audit: inspect service responsibilities against business domains to flag technical-layer slicing or domain overlap."
+    inputs: [service_inventory, component_descriptions]
+    method: |
+      criterion_id: MSA-01
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: capability-mapping-and-cohesion-check
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Extract the catalog of defined microservices and their stated functional descriptions."
+        - "2. Check whether any service is partitioned horizontally along technical layers (e.g., dedicated UI service, generic CRUD service, common business logic service)."
+        - "3. Verify whether business domain entities are claimed by multiple competing services without a clear primary owner."
+        - "4. If horizontal technical slicing is detected, record Issue against MSA-01 citing the affected services."
+      evidence_expectations: "Excerpts of service descriptions showing the technical or overlapping responsibility partitioning."
+      false_positive_considerations:
+        - "A dedicated technical gateway (API Gateway / BFF) is legitimate infrastructure and NOT a technical-layer service violation."
+        - "Shared technical utility libraries (SDKs, logging libraries) are not services and should not be flagged here."
+      exceptions:
+        - "Explicitly documented migration phases where a monolith is temporarily decomposed via a facade."
+    rationale: "Enforces Fowler/Newman business capability alignment and prevents the multi-tier distributed antipattern."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Organized around Business Capabilities" }
+    origin_note: "Operationalization of Martin Fowler's componentization by business capabilities."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-01"]
+
+  - rule_id: MSA-R002
+    rule_type: analysis
+    statement: "Database encapsulation scan: verify that each microservice possesses a private datastore and detect any direct cross-service database access or shared schemas."
+    inputs: [data_architecture_diagram, service_datastore_mappings, component_descriptions]
+    method: |
+      criterion_id: MSA-02
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: shared-datastore-and-cross-access-scan
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Map each microservice to its declared persistence store (database, schema, or keyspace)."
+        - "2. Scan service interaction diagrams and data access descriptions for direct SQL queries, foreign key references across service schemas, or shared connection strings."
+        - "3. If two or more independent microservices read/write to the same relational tables or shared schema, record Issue against MSA-02 with severity critical."
+      evidence_expectations: "Diagram references or architecture excerpts demonstrating shared database access between microservices."
+      false_positive_considerations:
+        - "Logical isolation on the same physical DBMS instance (separate databases, separate credentials, separate schemas) is acceptable if no cross-schema queries or shared tables exist."
+        - "Read-only analytical replicas or data warehouse ETL pipelines populated asynchronously are not operational database-sharing antipatterns."
+      exceptions:
+        - "Documented temporary legacy migration state with an active strangler fig pattern."
+    rationale: "Shared databases defeat microservice autonomy, prevent independent schema evolution, and cause hidden tight coupling."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0013, locator: "Chapter 4: Integration (Shared Database Antipattern)" }
+    origin_note: "Derived from Sam Newman's core database-per-service discipline."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-02"]
+
+  - rule_id: MSA-R003
+    rule_type: analysis
+    statement: "Independent deployability and release coupling check: identify deployment dependencies, lockstep release mandates, and unversioned breaking changes."
+    inputs: [deployment_strategy, api_versioning_policy, release_notes]
+    method: |
+      criterion_id: MSA-03
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: release-dependency-and-coupling-audit
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Review deployment architecture and release policies."
+        - "2. Check whether deploying a new version of Service A explicitly mandates deploying specific versions of Service B and Service C simultaneously."
+        - "3. Verify API versioning guidelines (e.g., contract expansion, deprecation periods)."
+        - "4. If coordinated lockstep releases are required for normal functional updates, flag Issue against MSA-03."
+      evidence_expectations: "Excerpts from release documentation specifying lockstep release requirements."
+      false_positive_considerations:
+        - "Initial greenfield system go-live where all initial services are deployed together for the first time is not a release coupling defect."
+        - "Major cross-cutting security patches that roll out across services independently do not constitute architectural lockstep."
+      exceptions:
+        - "Coordinated multi-service releases during major breaking API deprecation cutover windows when properly scheduled."
+    rationale: "Microservices that cannot be deployed independently fail to provide agility and increase blast radius."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0013, locator: "Chapter 1: Microservices (Independent Deployability)" }
+    origin_note: "Operationalization of Sam Newman's independent deployability heuristic."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-03"]
+
+  - rule_id: MSA-R004
+    rule_type: analysis
+    statement: "Call chain depth and communication coupling analysis: evaluate synchronous interaction trees and identify synchronous call graphs with depth $>= 4$."
+    inputs: [service_sequence_diagrams, communication_protocols, component_interactions]
+    method: |
+      criterion_id: MSA-04
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: synchronous-call-graph-depth-analysis
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Trace synchronous request-response paths (REST, gRPC) for core user transactions."
+        - "2. Measure the maximum synchronous call depth across service hops (Service 1 -> Service 2 -> Service 3 -> ...)."
+        - "3. If a synchronous call chain spans $>= 4$ service hops without asynchronous decoupling, record Issue against MSA-04."
+        - "4. Inspect for heavy central bus mediation embedding business routing rules."
+      evidence_expectations: "Sequence diagram citations or interaction descriptions illustrating the deep synchronous chain."
+      false_positive_considerations:
+        - "Asynchronous event chains (where Service A emits an event consumed later by B and C) do not count as synchronous blocking call depth."
+        - "API Gateway routing a call to a single downstream service is a 1-hop path and completely compliant."
+      exceptions:
+        - "Low-volume administrative or diagnostic workflows."
+    rationale: "Deep synchronous call chains compound latencies and multiply failure probabilities."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Smart endpoints and dumb pipes" }
+      - { source_id: SRC-0013, locator: "Chapter 4: Integration (Synchronous vs. Asynchronous)" }
+    origin_note: "Standard architectural latency and availability compounding heuristic."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-04"]
+
+  - rule_id: MSA-R005
+    rule_type: analysis
+    statement: "Resilience mechanism inspection: verify presence of timeouts, circuit breakers, and fallback mechanisms on remote inter-service communication paths."
+    inputs: [integration_design, resilience_policies, client_configuration]
+    method: |
+      criterion_id: MSA-05
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: resilience-pattern-verification
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Inspect inter-service client specifications for explicit timeout bounds."
+        - "2. Verify whether remote dependencies are protected by circuit breaker patterns or bulkhead thread pools."
+        - "3. Check fallback behaviors for non-critical dependencies during partial outages."
+        - "4. If remote calls lack timeout and circuit breaker policies, record Issue against MSA-05."
+      evidence_expectations: "Excerpts showing remote invocation specs with omitted or unbounded failure configurations."
+      false_positive_considerations:
+        - "Intra-process or in-memory calls within the same service do not require network resilience patterns."
+        - "Asynchronous message consumers with dead-letter queue retries already satisfy failure isolation."
+      exceptions:
+        - "Non-production prototypes or internal sandbox services explicitly labeled as experimental."
+    rationale: "Unprotected remote calls cause thread pool exhaustion and cascading system collapse."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Design for failure" }
+      - { source_id: SRC-0013, locator: "Chapter 11: Resiliency" }
+    origin_note: "Derived from Michael Nygard's Release It! circuit breaker pattern."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-04"]
+
+  - rule_id: MSA-R006
+    rule_type: analysis
+    statement: "Distributed tracing and observability check: verify correlation identifier propagation and standardized health check endpoints."
+    inputs: [observability_architecture, logging_standards, health_check_specifications]
+    method: |
+      criterion_id: MSA-06
+      source_type: industry-guidance
+      normative_level: engineering-best-practice
+      detection_approach: observability-and-tracing-standards-audit
+      applicable_languages: ["all"]
+      applicable_artifacts: [architecture-document]
+      evaluation_steps:
+        - "1. Check whether architecture mandates propagating a correlation/trace ID header (e.g., W3C tracecontext, X-Correlation-ID) across all service boundaries."
+        - "2. Verify standardized health check endpoints (liveness, readiness probes)."
+        - "3. If correlation ID propagation or health check standards are omitted, record Issue against MSA-06."
+      evidence_expectations: "Architecture excerpts demonstrating the absence or presence of correlation ID and health check standards."
+      false_positive_considerations:
+        - "Adoption of an automated service mesh (e.g., Istio, Linkerd) that handles trace header propagation and health checking fulfills this requirement."
+      exceptions:
+        - "Single-service proof-of-concept architectures."
+    rationale: "Correlation IDs and health checks are essential operational prerequisites for operating microservices."
+    authority_level: industry-best-practice
+    source_refs:
+      - { source_id: SRC-0012, locator: "Operational Observability" }
+      - { source_id: SRC-0013, locator: "Chapter 8: Observability" }
+    origin_note: "Standard operational requirement for distributed architectures."
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#MSA-GTC-01"]

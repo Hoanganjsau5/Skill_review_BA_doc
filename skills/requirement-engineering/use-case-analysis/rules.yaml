@@ -15,13 +15,13 @@ rules:
       criterion_id: UCA-01, UCA-02, UCA-03, UCA-04, UCA-06
       source_type: industry-guidance
       normative_level: engineering-best-practice
-      detection_approach: Field inventory over the supplied record with semantic fallback (an element may live inside flow text, not only in dedicated fields).
+      detection_approach: "Field inventory over the supplied record with semantic fallback (an element may live inside flow text, not only in dedicated fields)."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. List which of the inventoried elements appear as fields, and which are only inferable from prose.'
-        - '2. For each element neither present nor inferable, decide Issue vs Not Assessable using the criterion-level gates (unsupplied fragment => Not Assessable).'
-        - '3. Never invent a missing element to "complete" the use case; report the gap only.'
+        - "1. List which of the inventoried elements appear as fields, and which are only inferable from prose."
+        - "2. For each element neither present nor inferable, decide Issue vs Not Assessable using the criterion-level gates (unsupplied fragment => Not Assessable)."
+        - "3. Never invent a missing element to 'complete' the use case; report the gap only."
       evidence_expectations:
         - "Excerpt of the record header/fields showing the absent element, or the flow start showing the implied-but-undeclared state."
       false_positive_considerations:
@@ -33,7 +33,7 @@ rules:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use case essentials checklist (secondary-source recollection; no page-level citation claimed)" }
-    origin_note: "Element list fused from local-pack rubric fields and SRC-0007 essentials wording."
+    origin_note: "Element list fused from internal BA checklist fields and SRC-0007 essentials wording."
     validation: { status: unvalidated, examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-05"] }
 
   - rule_id: UCA-R002
@@ -44,14 +44,14 @@ rules:
       criterion_id: UCA-05, UCA-02
       source_type: base-standard
       normative_level: engineering-best-practice
-      detection_approach: Structural read of numbered steps; semantic test per step 'can an extension address this step alone?' Loops: search repetition wording and check for repeated item + exit condition.
+      detection_approach: "Structural read of numbered steps; semantic test per step 'can an extension address this step alone?' Loops: search repetition wording and check for repeated item + exit condition."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. Verify steps are sequentially numbered and referenced consistently (extensions point at existing numbers — cross-check feeds UCA-06).'
-        - '2. For each step, identify the acting party; flag steps whose subject is ambiguous between actor and system.'
-        - '3. Flag steps bundling multiple sequential obligations that extensions would need separately (e.g. 'enter card' + 'confirm booking' in one step).'
-        - '4. Flag 'repeat/loop until' wording lacking the repeated item and exit condition.'
+        - "1. Verify steps are sequentially numbered and referenced consistently (extensions point at existing numbers — cross-check feeds UCA-06)."
+        - "2. For each step, identify the acting party; flag steps whose subject is ambiguous between actor and system."
+        - "3. Flag steps bundling multiple sequential obligations that extensions would need separately (e.g. 'enter card' + 'confirm booking' in one step)."
+        - "4. Flag 'repeat/loop until' wording lacking the repeated item and exit condition."
       evidence_expectations:
         - "Exact step excerpt with its step number and the ambiguity/merge explanation."
       false_positive_considerations:
@@ -65,7 +65,7 @@ rules:
       - { source_id: SRC-0007, locator: "Topic: main success scenario writing (secondary-source recollection)" }
       - { source_id: SRC-0002, locator: "Appendix C (compound obligation heuristics)" }
       - { source_id: SRC-0001, locator: "Clause 5.2.5 (Singular/Complete characteristics, conceptual level, no verbatim claims)" }
-    origin_note: "Adapted from local-pack 'No Missing Steps' + numbering, sharpened with the extension-anchoring test."
+    origin_note: "Adapted from internal BA checklist 'No Missing Steps' + numbering, sharpened with the extension-anchoring test."
     validation: { status: unvalidated, examples: ["examples/golden-test-cases.yaml#UCA-GTC-02"] }
 
   - rule_id: UCA-R003
@@ -76,14 +76,14 @@ rules:
       criterion_id: UCA-06, UCA-04
       source_type: industry-guidance
       normative_level: engineering-best-practice
-      detection_approach: Risk-classification of steps (user input, business-rule decision point, external system call, time-sensitive hold), then presence test for anchored extensions and terminal/fallback outcome statements.
+      detection_approach: "Risk-classification of steps (user input, business-rule decision point, external system call, time-sensitive hold), then presence test for anchored extensions and terminal/fallback outcome statements."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. Classify main-flow steps into risk classes; list unprotected risk-class steps.'
-        - '2. Check each extension states its branch point and outcome (returns to flow at step N / terminates with guarantee G).'
-        - '3. Where an external system is called, check for a failure path covering rejection AND no-response/timeout separately or jointly with defined outcome.'
-        - '4. Accept explicit deferral ('exception flows to be authored in iteration 2') only if the artifact declares its level; still emit one improvement-suggestion Finding consolidating the deferral.'
+        - "1. Classify main-flow steps into risk classes; list unprotected risk-class steps."
+        - "2. Check each extension states its branch point and outcome (returns to flow at step N / terminates with guarantee G)."
+        - "3. Where an external system is called, check for a failure path covering rejection AND no-response/timeout separately or jointly with defined outcome."
+        - "4. Accept explicit deferral ('exception flows to be authored in iteration 2') only if the artifact declares its level; still emit one improvement-suggestion Finding consolidating the deferral."
       evidence_expectations:
         - "Excerpt of the unprotected step; excerpt of a floating extension if anchoring issue."
       false_positive_considerations:
@@ -94,7 +94,7 @@ rules:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: extensions and failure scenarios (secondary-source recollection)" }
-    origin_note: "Local-pack 'Complete Flow' + TripMate third-party payment context; no-response path added explicitly."
+    origin_note: "Internal BA 'Complete Flow' checklist item + third-party payment gateway integration context; no-response path added explicitly."
     validation: { status: unvalidated, examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-03"] }
 
   - rule_id: UCA-R004
@@ -105,14 +105,14 @@ rules:
       criterion_id: UCA-07
       source_type: base-standard
       normative_level: engineering-best-practice
-      detection_approach: Semantic intent-vs-mechanism test per step, using the glossary/context to disambiguate domain terms from internals; compare consecutive step granularity.
+      detection_approach: "Semantic intent-vs-mechanism test per step, using the glossary/context to disambiguate domain terms from internals; compare consecutive step granularity."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. For each concrete noun, decide: domain vocabulary (payment gateway as external actor = fine) vs internal mechanism (specific API field, DB table, HTML control = design).'
-        - '2. Flag steps whose obligation is HOW rather than WHAT/RESPONSE.'
-        - '3. Measure granularity: one step spanning summary-level intent while neighbors are keystroke-level => level swing.'
-        - '4. Check the artifact for an explicit style-level declaration; honor it unless the flow contradicts it.'
+        - "1. For each concrete noun, decide: domain vocabulary (payment gateway as external actor = fine) vs internal mechanism (specific API field, DB table, HTML control = design)."
+        - "2. Flag steps whose obligation is HOW rather than WHAT/RESPONSE."
+        - "3. Measure granularity: one step spanning summary-level intent while neighbors are keystroke-level => level swing."
+        - "4. Check the artifact for an explicit style-level declaration; honor it unless the flow contradicts it."
       evidence_expectations:
         - "Excerpt of the design-mechanism step plus, for swings, the contrasting neighbor step."
       false_positive_considerations:
@@ -130,23 +130,24 @@ rules:
 
   - rule_id: UCA-R005
     rule_type: comparison
-    statement: "Resolve every requirement/business-rule/use-case ID cited inside a use case against the supplied SRS/BR ID index; a mismatch or unresolved citation is an Issue. This rule compares two evidence sides and every finding needs at least 2 evidence items per the finding schema."
+    statement: "Resolve every requirement/business-rule/use-case ID cited inside a use case against the supplied SRS/BR ID index and verify outcome decidability; a mismatch, unresolved citation, or unanchored undecidable terminal outcome is an Issue. Comparison findings require at least 2 evidence items per the finding schema."
     inputs: [use_case_id_citations, requirement_id_index]
     method: |
       criterion_id: UCA-08, UCA-09
       source_type: base-standard
       normative_level: normative-standard
-      detection_approach: Extract citation set from use case text; lookup each against the index; on hit, optional topical match against the index entry name.
+      detection_approach: "Extract citation set and terminal outcome phrases from use case text; lookup each citation against the index; verify that qualitative outcomes either state an observable post-condition or resolve to a defined business rule."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. Collect all ID tokens (BR-xx, FR-xx, UC-xx, rule names with IDs) from the use case.'
-        - '2. If no index/SRS extract covering the cited series is supplied => Not Assessable observation (UCA-08), never a confirmed broken reference.'
-        - '3. For each citation absent from a complete index => Issue with both excerpts.'
-        - '4. For hits, semantic mismatch check only when clearly wrong (cites refund rule for seat-selection step).'
+        - "1. Collect all ID tokens (BR-xx, FR-xx, UC-xx, rule names with IDs) from the use case."
+        - "2. If no index/SRS extract covering the cited series is supplied => Not Assessable observation (UCA-08), never a confirmed broken reference."
+        - "3. For each citation absent from a complete index => Issue with both excerpts."
+        - "4. For hits, semantic mismatch check only when clearly wrong (cites refund rule for seat-selection step)."
+        - "5. For terminal outcomes (postconditions and extension end-states), flag unanchored subjective phrasing ('handles gracefully', 'processes appropriately' with no BR/state anchor) under UCA-09."
       evidence_expectations:
-        - "Item 1: use case excerpt with the cited ID in context."
-        - "Item 2: index excerpt or ID-range listing demonstrating absence/mismatch."
+        - "Item 1: use case excerpt with the cited ID or undecidable outcome in context."
+        - "Item 2: index excerpt or ID-range listing demonstrating absence/mismatch (for UCA-08 comparison findings)."
       false_positive_considerations:
         - "Partial index (SRS extract of one module) => unresolved IDs are Not Assessable, since the definition may live outside the extract."
         - "Version markers (BR-07 v2) resolve to base ID."
@@ -156,8 +157,8 @@ rules:
     authority_level: official-standard
     source_refs:
       - { source_id: SRC-0001, locator: "Clause 6.5 (traceability of stated relationships, conceptual level, no verbatim claims)" }
-    origin_note: "Narrowed from local-pack 'Traceability' rubric row to intra-package citation resolution."
-    validation: { status: unvalidated, examples: ["examples/golden-test-cases.yaml#UCA-GTC-04"] }
+    origin_note: "Narrowed from internal BA 'Traceability' checklist item to intra-package citation resolution and outcome decidability."
+    validation: { status: unvalidated, examples: ["examples/golden-test-cases.yaml#UCA-GTC-04", "examples/golden-test-cases.yaml#UCA-GTC-08"] }
 
   - rule_id: UCA-R006
     rule_type: comparison
@@ -167,13 +168,13 @@ rules:
       criterion_id: UCA-01
       source_type: guidance-from-practice
       normative_level: engineering-best-practice
-      detection_approach: Pattern extraction from convention doc; when absent, infer corpus-wide pattern only if >=80% of records agree, and report deviations as improvement-suggestions (never Issues) — the skill must not standardize project-decisions.
+      detection_approach: "Pattern extraction from convention doc; when absent, infer corpus-wide pattern only if >=80% of records agree, and report deviations as improvement-suggestions (never Issues) — the skill must not standardize project-decisions."
       applicable_languages: ["all"]
       applicable_artifacts: [use-case, use-case-spec]
       evaluation_steps:
-        - '1. Is an explicit ID convention supplied? If yes, compare each identifier format/series against it => Issue on deviation.'
-        - '2. If no convention: build the dominant pattern from the supplied set; deviations => improvement-suggestion with the pattern evidence.'
-        - '3. Duplicate IDs (same ID two records) => always Issue regardless of convention.'
+        - "1. Is an explicit ID convention supplied? If yes, compare each identifier format/series against it => Issue on deviation."
+        - "2. If no convention: build the dominant pattern from the supplied set; deviations => improvement-suggestion with the pattern evidence."
+        - "3. Duplicate IDs (same ID two records) => always Issue regardless of convention."
       evidence_expectations:
         - "Item 1: convention excerpt (or 2+ conforming records showing the pattern)."
         - "Item 2: the deviating/duplicate identifier excerpt."

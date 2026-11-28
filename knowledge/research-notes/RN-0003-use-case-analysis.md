@@ -23,12 +23,12 @@ status: complete
 | 3 | `SRC-0001` | Clause 6.5 (mức khái niệm) | Tính đúng đắn của quan hệ truy vết được khai báo; dùng cho chuẩn "ID được trích dẫn phải resolve" ở mức tham chiếu nội bộ package, phần ma trận thuộc `re.requirement-traceability`. | `official-standard` |
 | 4 | `SRC-0002` | Appendix C | Heuristic yêu cầu ghép/đa nghĩa vụ — tái sử dụng cho test "một bước nhiều nghĩa vụ"; cảnh báo đòi chỉ số định lượng khi kiểm chứng hành vi/trạng thái là đủ. | `industry-best-practice` |
 | 5 | `SRC-0003` | Section 4.2 | Phân biệt ràng buộc hợp lệ (valid constraint) với thiết kế sớm (premature design); mức trừu tượng — nền cho UCA-07. | `industry-best-practice` |
-| 6 | (local) | `agents/.agents/skills/use-case-analysis/SKILL.md` | Rubric nội bộ: Actor/Goal/Boundary, pre/post, main/alternative/exception, đối chiếu FR/BR, "no missing steps", cấm tự tạo actor/UC không căn cứ, gắn nhãn PROPOSED. Đã strip phần tương tác/generation, chỉ giữ phần đánh giá. | nguồn thô của team (không đăng ký SRC) |
+| 6 | (internal) | Pre-migration internal BA use-case review checklist (offline authoring material, not a repository file) | Rubric nội bộ: Actor/Goal/Boundary, pre/post, main/alternative/exception, đối chiếu FR/BR, "no missing steps", cấm tự tạo actor/UC không căn cứ, gắn nhãn PROPOSED. Đã strip phần tương tác/generation, chỉ giữ phần đánh giá. | nguồn thô của team (không đăng ký SRC) |
 
 ## 3. Tổng hợp & Nguyên tắc thiết kế cho `re.use-case-analysis`
 1. **Unit of evaluation = use case as a whole.** Cấu trúc phần tử, neo extension, mức trừu tượng và tính quyết định được của kết quả là thuộc tính của *flow*, không trùng với 9 đặc tính câu-đơn-lẻ của `re.requirement-quality`; mỗi khi một phàn nàn thực chất là câu chữ, ủy quyền và đóng finding.
-2. **Essentials-in-prose counts.** Một phần tử (trigger, precondition) viết trong văn luồng được tính là có, miễn suy ra được không mơ hồ — chống dogma trường-bắt-buộc (nguồn #1 kết hợp guard của local pack).
-3. **Extension coverage per risk class.** Input người dùng, quyết định theo BR, gọi hệ thống ngoài là các lớp rủi ro bắt buộc có nhánh hoặc lý do tường minh; with hệ thống ngoài, từ chối và không phản hồi là hai đường riêng.
+2. **Essentials-in-prose counts.** Một phần tử (trigger, precondition) viết trong văn luồng được tính là có, miễn suy ra được không mơ hồ — chống dogma trường-bắt-buộc (nguồn #1 kết hợp guard của bộ checklist nội bộ).
+3. **Extension coverage per risk class.** Input người dùng, quyết định theo BR, gọi hệ thống ngoài là các lớp rủi ro bắt buộc có nhánh hoặc lý do tường minh; với hệ thống ngoài, từ chối và không phản hồi là hai đường riêng.
 4. **Intent-vs-mechanism semantic test** cho UCA-R004 thay vì blacklist từ khóa: danh từ cụ thể được phán là vocabulary hay internals theo glossary; locator màn-hình một lần không phải design leak.
 5. **Two-sided integrity with graceful degradation:** UCA-R005/R006 chỉ kết luận Issue khi có cả hai vế evidence; thiếu index/convention → Not Assessable hoặc improvement-suggestion. Naming convention là project-decision — skill không có quyền chuẩn hóa, chỉ đối chiếu.
 6. **Disclosure over invention:** giả định/chưa chốt phải được gắn cờ (UCA-10); reviewer không tự "hoàn thiện" use case bằng nội dung bịa.
@@ -36,15 +36,15 @@ status: complete
 ## 4. Ứng viên criteria/rules
 | Đề xuất ID | Statement (rút gọn) | Dựa trên (#) | Ghi chú |
 |---|---|---|---|
-| `UCA-01`..`UCA-04` | Định danh+mục tiêu; actor/boundary; trigger/preconditions; postconditions/guarantee | #1, #2, local #6 | `criteria.yaml` |
+| `UCA-01`..`UCA-04` | Định danh+mục tiêu; actor/boundary; trigger/preconditions; postconditions/guarantee | #1, #2, internal #6 | `criteria.yaml` |
 | `UCA-05`..`UCA-07` | Kỷ luật bước luồng; phủ extension; nhất quán mức trừu tượng | #1, #4, #5 | `criteria.yaml` |
-| `UCA-08`..`UCA-10` | Integrity tham chiếu ID; testability kết quả; cờ giả định | #3, #2, local #6 | `criteria.yaml` |
+| `UCA-08`..`UCA-10` | Integrity tham chiếu ID; testability kết quả; cờ giả định | #3, #2, internal #6 | `criteria.yaml` |
 | `UCA-R001`..`UCA-R006` | Inventory phần tử; step discipline; extension risk-class; design-leak; so sánh resolve ID; so sánh convention | #1..#5 | `rules.yaml`; R005/R006 loại comparison, yêu cầu ≥2 evidence items |
 
 ## 5. Điểm chưa chắc chắn / cần xác minh
-- **SRC-0007 chưa được đăng ký** trong `knowledge/source-registry.yaml` (proposed; entry bàn giao trong report). Toàn bộ hiểu biết về Cockburn ở đây đến từ trí nhớ/tài liệu thứ cấp — **không giữ toàn văn**; mọi locator chỉ ở mức topic ("seven essentials", "styles/abstraction levels"), không trích số trang, không dẫn câu nguyên văn. Cần xác minh khi có bản sách/chapter hợp pháp.
+- **`SRC-0007` đã được đăng ký trong `knowledge/source-registry.yaml` ở trạng thái chưa có file tóm tắt (`local_path: null`, `published_date: null`).** Toàn bộ hiểu biết về Cockburn ở đây đến từ trí nhớ/tài liệu thứ cấp — **không giữ toàn văn**; mọi locator chỉ ở mức topic ("use case essentials", "styles/abstraction levels"), không trích số trang, không dẫn câu nguyên văn. Cần xác minh khi có bản sách/chapter hợp pháp trước khi nâng trạng thái skill.
 - Danh sách "essentials" và cách chia extension theo bước là paraphrase có thể chưa sát từng chữ bản gốc; số lượng và tên mục essentials có thể khác ấn bản/nguồn thứ cấp.
 - ISO/IEC/IEEE 29148:2018 CÓ các điều khoản mô tả use case/actor ở vùng Clause 6.4 (usage guide), nhưng vì text paywalled và chưa kiểm chứng mức clause, skill CỐ Ý không dẫn locator use-case-specific — chỉ dùng 5.2.5/6.5 conceptual đã đăng ký. Bổ sung sau khi xác minh.
-- Ranh giới UCA-08 vs `re.requirement-traceability` (RTR-04/RTR-05 broken-link rules) cần An chốt: hiện phân định "citation resolution nội bộ package" (UCA) vs "ma trận hai chiều/orphans" (RTR); nếu An muốn dồn hết broken-ID cho RTR, UCA-08 hạ thành improvement-suggestion channel.
-- `authority_level` của UCA-10 là expert-recommendation (không có chuẩn ngoài cho việc "phải cờ giả định"); origin_note đã khai. Nếu team muốn chuẩn hóa thành internal-convention thì cần origin_note dẫn quyết định họp — hiện chưa có.
-- Local pack nhắc "Include/Extend relationships" (phía UML-diagram): đã ĐẨY RA ngoài scope SKILL.md §2.2 (modeling-diagrams) để tránh đánh giá syntax quan hệ như requirement; cần An xác nhận không đưa vào UCA.
+- Ranh giới UCA-08 vs `re.requirement-traceability` (RTR-04/RTR-05 broken-link rules): hiện phân định "citation resolution nội bộ package" (UCA) vs "ma trận hai chiều/orphans" (RTR).
+- `authority_level` của UCA-10 là `expert-recommendation` (không có chuẩn ngoài cho việc "phải cờ giả định"); `origin_note` đã khai.
+- Các mối quan hệ "Include/Extend" ở góc độ cú pháp sơ đồ UML đã đẩy ra ngoài scope `SKILL.md` §2.2 (`modeling-diagrams`) để tránh đánh giá syntax quan hệ như requirement.

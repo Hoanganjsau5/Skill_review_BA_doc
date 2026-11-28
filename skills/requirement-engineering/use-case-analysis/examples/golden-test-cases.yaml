@@ -355,3 +355,52 @@ test_cases:
       near-duplicate pair UC-A1/UC-004 is set-level organization → re.requirement-set-quality (RSQ), not UCA. The ID
       deviation yields only an improvement-suggestion because no project convention document was supplied (UCA-R006:
       the skill never standardizes project naming decisions). Only genuine UCA-07 mechanism narration stands.
+
+  - test_id: UCA-GTC-08
+    scenario: "8. Standalone undecidable terminal outcomes in postconditions and extension end-states with no business-rule anchor (UCA-09 Issue)"
+    language: en
+    artifact_type: use-case-spec
+    input_context:
+      completeness_mode: full
+      id_index_provided: true
+      br_index_coverage: "Complete: BR-01 .. BR-20 defined; no business rule governs dispute escalation outcomes"
+      use_case:
+        id: UC-019
+        name: "Submit Refund Dispute"
+        primary_actor: Customer
+        secondary_actors: [Billing Service, Support Team]
+        trigger: "Customer selects 'Dispute Refund' on a settled order"
+        preconditions: "Order status is REFUNDED or PARTIALLY_REFUNDED within the past 30 days"
+        postconditions: "The system handles the dispute appropriately and updates relevant records as needed."
+        main_flow:
+          - "1. Customer selects the refunded order and enters the dispute reason"
+          - "2. System validates that the order is within the 30-day dispute window"
+          - "3. System submits the dispute case to Billing Service"
+          - "4. System notifies Support Team and completes the dispute process appropriately"
+        extensions:
+          - "2a. Order outside 30-day window: System rejects the request and displays 'Dispute window expired (30 days)'."
+          - "3a. Billing Service timeout or rejection: System handles the failure gracefully and keeps the system in a safe state."
+    expected_criterion_statuses:
+      UCA-01: Compliant
+      UCA-02: Compliant
+      UCA-03: Compliant
+      UCA-04: Compliant
+      UCA-05: Compliant
+      UCA-06: Compliant
+      UCA-07: Compliant
+      UCA-08: Not Applicable
+      UCA-09: Issue
+      UCA-10: Compliant
+    expected_findings:
+      - criterion_id: UCA-09
+        rule_ids: [UCA-R005]
+        type: defect
+        severity: minor
+        confidence: high
+        evidence_excerpt: "postconditions: 'The system handles the dispute appropriately and updates relevant records as needed'; extension 3a: 'System handles the failure gracefully and keeps the system in a safe state' — terminal states are undecidable with no observable state transition or BR anchor"
+    explanation: >
+      Isolates UCA-09 (Outcome testability) from UCA-04 (presence of postconditions/extensions) and UCA-08 (broken ID
+      references). Postconditions and extension 3a are structurally present (so UCA-04 and UCA-06 pass) and no broken
+      BR IDs are cited (UCA-08 Not Applicable), yet an observer cannot determine whether 'handles the dispute
+      appropriately', 'updates relevant records as needed', or 'handles the failure gracefully' was satisfied because
+      neither concrete state transitions nor business-rule anchors are stated.

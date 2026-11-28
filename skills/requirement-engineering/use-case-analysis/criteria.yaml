@@ -17,7 +17,7 @@ criteria:
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use case essentials — named goal and identifiers (secondary-source recollection; no page-level citation claimed)" }
       - { source_id: SRC-0001, locator: "Clause 5.2.5 (individual requirement characteristics, conceptual level, no verbatim claims)" }
-    origin_note: "Adapted from the team local pack rubric rows 'Represent Business Goal' and ID discipline (agents/.agents/skills/use-case-analysis/SKILL.md), re-grounded in SRC-0007 topics."
+    origin_note: "Adapted from pre-migration internal BA use-case review checklist items ('Represent Business Goal' and ID discipline), re-grounded in SRC-0007 topics."
     synthesis_note: |
       name: Goal identity and ID discipline
       evaluation_objective: Confirm every use case record carries a unique ID and a goal-stating name (actor achieves something observable).
@@ -43,10 +43,10 @@ criteria:
         delegated_to_other_skills:
           - "Duplicate/overlapping use cases ACROSS the set (merging decisions) -> re.requirement-set-quality (duplication, scope coverage)."
           - "Wording quality of individual sentences -> re.requirement-quality (RQ-03 Unambiguous, RQ-04 Complete)."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-07"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-07"]
 
   - criterion_id: UCA-02
     statement: "The use case identifies its primary actor and all participating (secondary) actors, and states the system boundary the use case sits inside."
@@ -56,7 +56,7 @@ criteria:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use case essentials — primary and supporting actors, system boundary (secondary-source recollection; no page-level citation claimed)" }
-    origin_note: "Matches the local pack task 'Xác định Actor', 'Actor Goals', 'System Boundary' (agents/.agents/skills/use-case-analysis/SKILL.md), stripped of its interactive generation steps."
+    origin_note: "Adapted from pre-migration internal BA review checklist items ('Xác định Actor', 'Actor Goals', 'System Boundary'), stripped of interactive generation steps."
     synthesis_note: |
       name: Actors and system boundary
       evaluation_objective: Confirm actors who initiate, participate, or are notified are listed, and the boundary (what the system does vs. external systems/people) is discernible.
@@ -80,10 +80,10 @@ criteria:
         in_scope: "Actor enumeration and boundary legibility of this use case."
         delegated_to_other_skills:
           - "Permission-model correctness (does actor truly have this right) -> re.requirement-validation / feasibility-risk-assessment as policy checks."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-02"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-02"]
 
   - criterion_id: UCA-03
     statement: "The use case states its trigger (start condition) and preconditions that must hold before the main flow begins."
@@ -93,7 +93,7 @@ criteria:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use case essentials — triggering actions and preconditions (secondary-source recollection; no page-level citation claimed)" }
-    origin_note: "Local pack lists 'Preconditions và Postconditions' as required analysis fields; trigger added from SRC-0007 topics."
+    origin_note: "Internal BA checklist lists 'Preconditions và Postconditions' as required analysis fields; trigger added from SRC-0007 topics."
     synthesis_note: |
       name: Trigger and preconditions
       evaluation_objective: Confirm the use case declares what starts it (user intent, event, time) and the state assumed at entry.
@@ -117,10 +117,10 @@ criteria:
         in_scope: "Declaration of entry conditions for this use case."
         delegated_to_other_skills:
           - "Sentence-level completeness/ambiguity of a precondition -> re.requirement-quality (RQ-03/RQ-04)."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-05"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-05"]
 
   - criterion_id: UCA-04
     statement: "The use case states postconditions and a success guarantee: the outcomes guaranteed to all actors when the use case succeeds, and the minimum guarantees on failure paths."
@@ -131,7 +131,7 @@ criteria:
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use case essentials — minimal guarantees and success guarantee (secondary-source recollection; no page-level citation claimed)" }
       - { source_id: SRC-0001, locator: "Clause 5.2.5 (Verifiable characteristic, conceptual level, no verbatim claims)" }
-    origin_note: "Local pack requires Postconditions; success-guarantee framing added from SRC-0007 topic wording."
+    origin_note: "Internal BA checklist requires Postconditions; success-guarantee framing added from SRC-0007 topic wording."
     synthesis_note: |
       name: Postconditions and guarantees
       evaluation_objective: Confirm the record declares guaranteed outcomes for every participating actor at success, and at least minimal guarantees on failure.
@@ -155,11 +155,11 @@ criteria:
         in_scope: "Existence and actor-coverage of outcome statements in this use case."
         delegated_to_other_skills:
           - "Whether guaranteed outcomes match stakeholder needs -> re.requirement-validation (RVAL)."
-          - "Acceptance-criteria derivation -> re.acceptance-criteria (planned; record as delegation only)."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-06"]
+          - "Acceptance-criteria suite quality -> re.acceptance-criteria (draft 0.1.0; record as delegation only)."
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-06"]
 
   - criterion_id: UCA-05
     statement: "The main success scenario is written as numbered, atomic steps that alternate between actor and system responses, with iterations or repeated sub-sequences stated explicitly rather than implied."
@@ -170,7 +170,7 @@ criteria:
     source_refs:
       - { source_id: SRC-0002, locator: "Appendix C (compound obligations / editorial heuristics, applied to flow steps)" }
       - { source_id: SRC-0007, locator: "Topic: writing the main success scenario step by step (secondary-source recollection; no page-level citation claimed)" }
-    origin_note: "'No Missing Steps' + numbering from local pack rubric; loop-explicitness added because TripMate-style booking flows repeat searches/segments."
+    origin_note: "'No Missing Steps' + numbering from internal BA checklist; loop-explicitness added for multi-item transactional flows that repeat searches or segments."
     synthesis_note: |
       name: Main flow step discipline
       evaluation_objective: Confirm the basic flow is decomposed into individually referenceable steps with clear agency and explicit repetition handling.
@@ -196,21 +196,21 @@ criteria:
         in_scope: "Structural decomposition and agency alternation of flow steps."
         delegated_to_other_skills:
           - "Ambiguity or vagueness of an individual step sentence -> re.requirement-quality (RQ-03 Unambiguous, RQ-04 Complete) — do not open a UCA finding merely because one step's wording is vague."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-02", "examples/golden-test-cases.yaml#UCA-GTC-07"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-02", "examples/golden-test-cases.yaml#UCA-GTC-07"]
 
   - criterion_id: UCA-06
     statement: "Alternative and exception flows are attached to the steps where they branch, and cover foreseeable failures — including rejected input, business-rule violations, and third-party no-response — or explicitly record that none are expected."
-    rationale: "Cockburn treats extensions as mandatory content of an effective use case; a success-only scenario leaves failure semantics to developer invention. Local pack rubric requires Main + Alternative + Exception flows."
+    rationale: "Cockburn treats extensions as mandatory content of an effective use case; a success-only scenario leaves failure semantics to developer invention. Internal BA checklist requires Main + Alternative + Exception flows."
     applies_to: [use-case, use-case-spec]
     default_severity_hint: major
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: extensions/alternative flows per step; failure scenarios (secondary-source recollection; no page-level citation claimed)" }
       - { source_id: SRC-0001, locator: "Clause 6.4 (requirements validation intent, conceptual level only — used to motivate failure coverage, no verbatim claims)" }
-    origin_note: "From local pack 'Complete Flow' row plus TripMate-domain need for external-payment/no-response paths."
+    origin_note: "From internal BA 'Complete Flow' checklist item plus transactional domain need for external-service/no-response paths."
     synthesis_note: |
       name: Extension and exception coverage
       evaluation_objective: Confirm each risky decision/input/external-call step has a named extension or an explicit no-exception rationale, including timeout/no-response for external systems.
@@ -235,10 +235,10 @@ criteria:
         in_scope: "Presence, anchoring, and failure-path breadth of extensions."
         delegated_to_other_skills:
           - "Correctness/chosen compensation vs business policy -> re.requirement-validation (RVAL) and feasibility-risk-assessment."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-03"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-01", "examples/golden-test-cases.yaml#UCA-GTC-03"]
 
   - criterion_id: UCA-07
     statement: "The use case is written at a consistent requirements-level abstraction: the basic flow describes system responsibilities and intentions, not premature internal design (screens, tables, algorithms), while legitimate domain vocabulary and valid constraints are kept."
@@ -274,10 +274,10 @@ criteria:
         delegated_to_other_skills:
           - "A single requirement sentence prescribing a solution -> re.requirement-quality (RQ-02 Appropriate, valid-constraint test)."
           - "Architecture fit -> feasibility-risk-assessment / architecture-review profiles."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-03", "examples/golden-test-cases.yaml#UCA-GTC-06"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-03", "examples/golden-test-cases.yaml#UCA-GTC-06"]
 
   - criterion_id: UCA-08
     statement: "When the use case cites business rules or functional requirements by ID, each cited ID resolves to an entry defined in the supplied SRS/business-rule scope; unresolved or mis-cited references are issues."
@@ -287,7 +287,7 @@ criteria:
     authority_level: industry-best-practice
     source_refs:
       - { source_id: SRC-0001, locator: "Clause 6.5 (Requirements Traceability, conceptual level, no verbatim claims — integrity of stated references)" }
-    origin_note: "Local pack 'Traceability' row (đối chiếu Use Case với FR và Business Rules), narrowed to intra-package reference resolution to avoid overlap with re.requirement-traceability."
+    origin_note: "Internal BA 'Traceability' checklist item (cross-checking Use Cases against FR and Business Rules), narrowed to intra-package reference resolution to avoid overlap with re.requirement-traceability."
     synthesis_note: |
       name: Cross-reference integrity
       evaluation_objective: Resolve every BR/FR/UC ID referenced inside the use case against the supplied requirement index.
@@ -312,10 +312,10 @@ criteria:
         in_scope: "Resolution of IDs cited by this use case within supplied scope."
         delegated_to_other_skills:
           - "Backward/forward matrix completeness, orphans, symmetry -> re.requirement-traceability (RTR-01..RTR-06)."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-04"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-04"]
 
   - criterion_id: UCA-09
     statement: "The outcomes described by the use case (success guarantee and terminal extension states) are expressed so that an observer could determine whether the system met them; qualitative phrasing backed by business rules is acceptable."
@@ -349,20 +349,20 @@ criteria:
         in_scope: "Decidability of flow outcomes."
         delegated_to_other_skills:
           - "Testability of an isolated requirement sentence -> re.requirement-quality (RQ-07 Verifiable)."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-06", "examples/golden-test-cases.yaml#UCA-GTC-04"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-06", "examples/golden-test-cases.yaml#UCA-GTC-04", "examples/golden-test-cases.yaml#UCA-GTC-08"]
 
   - criterion_id: UCA-10
     statement: "Assumptions, open questions, and not-yet-decided behaviors inside the use case are explicitly flagged (e.g. an Assumptions/Open-Questions section or inline markers) rather than silently embedded as facts."
-    rationale: "The team's local-pack guard — never invent actors or use cases without evidence; proposals are labeled PROPOSED — generalizes to flagging uncertainty so reviewers and downstream agents do not treat guesses as requirements. Grounded in this repo's anti-fabrication conventions rather than an external standard, hence expert-recommendation."
+    rationale: "The anti-fabrication guard — never invent actors or use cases without evidence; proposals are labeled PROPOSED — generalizes to flagging uncertainty so reviewers and downstream agents do not treat guesses as requirements. Grounded in this repo's anti-fabrication conventions rather than an external standard, hence expert-recommendation."
     applies_to: [use-case, use-case-spec]
     default_severity_hint: minor
     authority_level: expert-recommendation
     source_refs:
       - { source_id: SRC-0007, locator: "Topic: use cases as communication documents that expose open issues (secondary-source recollection; no page-level citation claimed)" }
-    origin_note: "Derived from agents/.agents/skills/use-case-analysis/SKILL.md 'Giới hạn' (PROPOSED labeling) and repo-wide honesty rules in SYSTEM_CONFIG conventions."
+    origin_note: "Derived from pre-migration internal BA review guidance ('PROPOSED' labeling of unconfirmed behaviors) and repo-wide honesty rules in SYSTEM_CONFIG conventions."
     synthesis_note: |
       name: Explicit assumptions and open questions
       evaluation_objective: Confirm uncertain content is marked, so needs-clarification can be raised instead of silently accepted.
@@ -385,7 +385,7 @@ criteria:
         in_scope: "Disclosure discipline within this use case."
         delegated_to_other_skills:
           - "Set-level unresolved-item aggregation (open questions register) -> re.requirement-set-quality."
-      depends_on_items: []
-      validation:
-        status: unvalidated
-        examples: ["examples/golden-test-cases.yaml#UCA-GTC-03"]
+    depends_on_items: []
+    validation:
+      status: unvalidated
+      examples: ["examples/golden-test-cases.yaml#UCA-GTC-03"]

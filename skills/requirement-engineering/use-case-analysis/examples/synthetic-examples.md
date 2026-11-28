@@ -26,3 +26,6 @@ Observed → Owner:
 | RTM row missing although UC defines flows fine | re.requirement-traceability | matrix, not citation resolution |
 | Outcome cannot be tested | re.requirement-quality (RQ-07) for a single requirement; UCA-09 for flow outcomes | unit of evaluation |
 | ID `UC-A1` deviates from 8/9 corpus pattern, no convention doc | UCA-R006 → improvement-suggestion only | project-decision is forbidden as skill authority |
+
+## Ex. 7 — Standalone undecidable terminal outcome (UCA-GTC-08)
+`Submit Refund Dispute` (`UC-019`) includes non-empty Postconditions (`"The system handles the dispute appropriately and updates relevant records as needed"`) and an anchored timeout extension `3a` (`"System handles the failure gracefully and keeps the system in a safe state"`), with no business-rule anchor. **Verdict:** `UCA-04` and `UCA-06` pass (fields and branch anchors exist), `UCA-08` is Not Applicable (no IDs cited), and `UCA-09` fires `Issue (minor)` directly because the terminal states cannot be verified by an observer without a concrete state transition or referenced business rule.

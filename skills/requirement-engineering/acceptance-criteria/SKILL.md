@@ -15,7 +15,7 @@ sources:
   - { source_id: SRC-0008, version: "2003 (agilemodeling.com article)", sections: ["INVEST acronym (Testable, Negotiable, Small readings; paraphrase — memory/secondary basis, see RN-0004)"] }
   - { source_id: SRC-0009, version: "2006 (Dan North blog article) + Gherkin reference (cucumber.io docs)", sections: ["BDD scenario structure and Gherkin keyword semantics (conceptual — memory/secondary basis, see RN-0004)"] }
 last_verified_at: "2026-11-11"
-verified_by: "Skill System Architect"
+verified_by: null
 needs_reverification: false
 supersedes: null
 ---
@@ -154,10 +154,10 @@ Each criterion returns one of four statuses per evaluated scope-unit: `Compliant
 | SRC-0002 | NASA SE Handbook — Appendix C | NASA/SP-2016-6105 Rev2 | industry-best-practice | Public US-Gov publication; summarized heuristics. |
 | SRC-0003 | NASA SE Handbook — Section 4.2 | NASA/SP-2016-6105 Rev2 | industry-best-practice | Public; constraints vs premature design. |
 | SRC-0004 | INCOSE Guide to Writing Requirements v4 | INCOSE-TP-2010-006-04 | industry-best-practice | Copyrighted; conceptual set-characteristics only. |
-| SRC-0008 | Bill Wake, "INVEST in a Good Story" | 2003 (agilemodeling.com) | industry-best-practice | **Proposed registration** — memory/secondary basis; acronym and paraphrased readings only, no fabricated quotes/pages (RN-0004 §5). |
-| SRC-0009 | Dan North, "Introducing BDD" (2006) + Gherkin reference (cucumber.io docs) | 2006 + docs (version unspecified) | industry-best-practice | **Proposed registration** — conceptual keyword semantics only; no verbatim claims (RN-0004 §5). |
+| SRC-0008 | Bill Wake, "INVEST in a Good Story" | 2003 (agilemodeling.com) | industry-best-practice | Registered in `knowledge/source-registry.yaml` — memory/secondary basis; acronym and paraphrased readings only, no fabricated quotes/pages (RN-0004 §5). |
+| SRC-0009 | Dan North, "Introducing BDD" (2006) + Gherkin reference (cucumber.io docs) | 2006 + docs (version unspecified) | industry-best-practice | Registered in `knowledge/source-registry.yaml` — conceptual keyword semantics only; no verbatim claims (RN-0004 §5). |
 
-Research groundwork: [`knowledge/research-notes/RN-0004-acceptance-criteria.md`](../../../knowledge/research-notes/RN-0004-acceptance-criteria.md). Team/vendor raw material (`agents/.agents/skills/business-requirement-analysis`, `ba-documentation`; vendor `prd-review` reference checklists) is internal provenance recorded in `origin_note` fields — those packs are not registered sources.
+Research groundwork: [`knowledge/research-notes/RN-0004-acceptance-criteria.md`](../../../knowledge/research-notes/RN-0004-acceptance-criteria.md). Internal pre-existing notes and checklists (`business-requirement-analysis`, `ba-documentation`, and vendor `prd-review` references) represent internal provenance recorded in `origin_note` fields — those materials are not registered sources.
 
 ## 10. Review Procedure
 
@@ -182,6 +182,6 @@ A `review-result` (schema: `schemas/runtime/review-result.schema.json`) containi
 
 ## 13. Limitations and Documented Schema Gaps
 
-1. **Standards access.** ISO/IEC/IEEE and INCOSE texts are paywalled/copyrighted; all references are conceptual/structural paraphrase, no verbatim claims (per repository `access_note` discipline). `SRC-0008`/`SRC-0009` are **pending registration** with an explicitly honest memory/secondary basis (RN-0004 §5).
+1. **Standards access.** ISO/IEC/IEEE and INCOSE texts are paywalled/copyrighted; all references are conceptual/structural paraphrase, no verbatim claims (per repository `access_note` discipline). `SRC-0008`/`SRC-0009` are registered in `knowledge/source-registry.yaml` with an explicitly honest memory/secondary basis (RN-0004 §5).
 2. **Runtime status.** Foundation stage 0.1.0: no LLM/Tool runtime adapter exists, so all `validation.status` remain `unvalidated` and the Skill stays `status: draft`. Golden cases are behavioral specifications awaiting execution.
 3. **Schema gaps (documented, same as siblings).** `criterion.schema.json` uses `additionalProperties: false` with compact fields, so extended metadata is carried inside `synthesis_note` as YAML-shaped text; rule extras live inside `method`. `review-result.schema.json` has no dedicated `criterion_evaluations[]` field yet — statuses ride in summary/rationale. See [`examples/README.md`](examples/README.md) for the v0.2.0 schema proposal note.
